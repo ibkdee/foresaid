@@ -1,0 +1,2 @@
+d32b323a2df188e5eb080bb2be938eb43e7c528d5aef1ce4f20e6f333c1531a4  new_evidence/cdc/protocol.md
+211bccd71ad63eb144e843fb8e8bdfc271dc0b749421d7e27986bcf297859615  new_evidence/cdc/run.py

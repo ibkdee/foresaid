@@ -1,0 +1,102 @@
+[
+  {
+    "path": "python_programs/bitcount.py",
+    "sha": "cc14d0eeded8a9b6c148019be77eed01250f6bd4"
+  },
+  {
+    "path": "correct_python_programs/bitcount.py",
+    "sha": "14a215b1ee3106519c0f09fe5a04c95b478ea6dc"
+  },
+  {
+    "path": "json_testcases/bitcount.json",
+    "sha": "89635c95bbc74faea2feb08210f4d7c1d6196eea"
+  },
+  {
+    "path": "python_programs/find_first_in_sorted.py",
+    "sha": "a131a0239cfcdf7ae9d8ef84c7d64e2c6a04b322"
+  },
+  {
+    "path": "correct_python_programs/find_first_in_sorted.py",
+    "sha": "b3e453e48d6aa2c3047c8c08381560a0912905e4"
+  },
+  {
+    "path": "json_testcases/find_first_in_sorted.json",
+    "sha": "9a6ae1076121d756595975d40bd7bef08cdbc7ae"
+  },
+  {
+    "path": "python_programs/find_in_sorted.py",
+    "sha": "223e209172fd0c00a28430e0ecff7207047595a7"
+  },
+  {
+    "path": "correct_python_programs/find_in_sorted.py",
+    "sha": "0311c3b20783cef0ff7b6a546141b690aa2973d0"
+  },
+  {
+    "path": "json_testcases/find_in_sorted.json",
+    "sha": "2c0ad1b289c2f33429d2a9c18fa752051f71e740"
+  },
+  {
+    "path": "python_programs/is_valid_parenthesization.py",
+    "sha": "a339ac2c4cefb7547ab4beaecd791e96c678f8e4"
+  },
+  {
+    "path": "correct_python_programs/is_valid_parenthesization.py",
+    "sha": "ae70a3f22f90a68ca74e8af99eddd3eee894099b"
+  },
+  {
+    "path": "json_testcases/is_valid_parenthesization.json",
+    "sha": "0db92da9bb04fcf0c3d9cb14cd9fcec89ef01c7a"
+  },
+  {
+    "path": "python_programs/lcs_length.py",
+    "sha": "681c9644f181bbebaf1bdf5fc83637be1a4ddb37"
+  },
+  {
+    "path": "correct_python_programs/lcs_length.py",
+    "sha": "15456a32874889e66b854ff867c19690c5712933"
+  },
+  {
+    "path": "json_testcases/lcs_length.json",
+    "sha": "bfd1730bfb6679cd54f3f1489b3324937d9de39f"
+  },
+  {
+    "path": "python_programs/levenshtein.py",
+    "sha": "ba5c682177a5c2336c251ecc690f1020ae378a91"
+  },
+  {
+    "path": "correct_python_programs/levenshtein.py",
+    "sha": "52fadb61e87b471cfff974750bfee0fc747f3652"
+  },
+  {
+    "path": "json_testcases/levenshtein.json",
+    "sha": "10d60030977eacbbb6d638837280385e49691fa8"
+  },
+  {
+    "path": "python_programs/max_sublist_sum.py",
+    "sha": "b2d79601d42b4f4a7b91c747f2ed184b6853f6e1"
+  },
+  {
+    "path": "correct_python_programs/max_sublist_sum.py",
+    "sha": "b717485402b95034de64a33d52aecf589fb708cc"
+  },
+  {
+    "path": "json_testcases/max_sublist_sum.json",
+    "sha": "ef79f320e9594f2c141aaccf006175cdc26932fc"
+  },
+  {
+    "path": "python_programs/mergesort.py",
+    "sha": "14faff8abb707914cc722d349c0f81d694954c66"
+  },
+  {
+    "path": "correct_python_programs/mergesort.py",
+    "sha": "ec2d3b15294ad40ec12469825d8071d4eec37a33"
+  },
+  {
+    "path": "json_testcases/mergesort.json",
+    "sha": "9452f44e505ae9956919eb82890925720acffbec"
+  },
+  {
+    "path": "LICENSE",
+    "sha": "5a3f250d1a2f33b23892a76eabcef6db0c180b2f"
+  }
+]

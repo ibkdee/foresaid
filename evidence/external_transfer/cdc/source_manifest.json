@@ -1,0 +1,42 @@
+[
+  {
+    "path": "HFS/exitinterview_generic_updated_02_2025.xlsx",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "46cab37f0e63183b200ba351d89c80ef17109bf1",
+    "size": 222633,
+    "url": "https://api.github.com/repos/CDCgov/Malaria_Branch/git/blobs/46cab37f0e63183b200ba351d89c80ef17109bf1"
+  },
+  {
+    "path": "HFS/headofHF_generic_updated.xlsx",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "ba36fd665dc052b561e8f917ab1cb3329e4baa8c",
+    "size": 229859,
+    "url": "https://api.github.com/repos/CDCgov/Malaria_Branch/git/blobs/ba36fd665dc052b561e8f917ab1cb3329e4baa8c"
+  },
+  {
+    "path": "HFS/health_care_worker_generic_updated_02_2025.xlsx",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "0f72de29d4b766084ddc75cd6913aea0e613957a",
+    "size": 213961,
+    "url": "https://api.github.com/repos/CDCgov/Malaria_Branch/git/blobs/0f72de29d4b766084ddc75cd6913aea0e613957a"
+  },
+  {
+    "path": "HFS/inventory_generic_updated_02_2025.xlsx",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "14821fd7c5339982582e60dcf7d0174dc254c9f3",
+    "size": 211283,
+    "url": "https://api.github.com/repos/CDCgov/Malaria_Branch/git/blobs/14821fd7c5339982582e60dcf7d0174dc254c9f3"
+  },
+  {
+    "path": "HFS/register_generic_updated.xlsx",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "bbb85f3eac3ce113485650861fe12f881691b136",
+    "size": 60444,
+    "url": "https://api.github.com/repos/CDCgov/Malaria_Branch/git/blobs/bbb85f3eac3ce113485650861fe12f881691b136"
+  }
+]

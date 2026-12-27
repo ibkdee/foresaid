@@ -1,0 +1,42 @@
+[
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "original_valid": true,
+    "prior_pattern_matches": 0,
+    "sentinel_questions": 6,
+    "sentinel_cases": 9,
+    "excluded": []
+  },
+  {
+    "form": "headofHF_generic_updated.xlsx",
+    "original_valid": true,
+    "prior_pattern_matches": 0,
+    "sentinel_questions": 0,
+    "sentinel_cases": 0,
+    "excluded": []
+  },
+  {
+    "form": "health_care_worker_generic_updated_02_2025.xlsx",
+    "original_valid": true,
+    "prior_pattern_matches": 0,
+    "sentinel_questions": 0,
+    "sentinel_cases": 0,
+    "excluded": []
+  },
+  {
+    "form": "inventory_generic_updated_02_2025.xlsx",
+    "original_valid": true,
+    "prior_pattern_matches": 0,
+    "sentinel_questions": 0,
+    "sentinel_cases": 0,
+    "excluded": []
+  },
+  {
+    "form": "register_generic_updated.xlsx",
+    "original_valid": true,
+    "prior_pattern_matches": 0,
+    "sentinel_questions": 0,
+    "sentinel_cases": 0,
+    "excluded": []
+  }
+]

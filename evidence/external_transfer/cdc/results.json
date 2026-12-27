@@ -1,0 +1,101 @@
+[
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "previous_malaria_howlongago",
+    "case": 1,
+    "given": {},
+    "question": "previous_malaria_howlongago",
+    "expected": "accepted",
+    "answer": 999,
+    "observed": "accepted",
+    "outcome": "pass"
+  },
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "previous_malaria_tx_howlongago",
+    "case": 1,
+    "given": {},
+    "question": "previous_malaria_tx_howlongago",
+    "expected": "accepted",
+    "answer": 999,
+    "observed": "accepted",
+    "outcome": "pass"
+  },
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "feverdays",
+    "case": 1,
+    "given": {},
+    "question": "feverdays",
+    "expected": "accepted",
+    "answer": 0,
+    "observed": "accepted",
+    "outcome": "pass"
+  },
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "feverdays",
+    "case": 2,
+    "given": {},
+    "question": "feverdays",
+    "expected": "accepted",
+    "answer": 98,
+    "observed": "accepted",
+    "outcome": "pass"
+  },
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "previousantimalarial_howmany",
+    "case": 1,
+    "given": {},
+    "question": "previousantimalarial_howmany",
+    "expected": "accepted",
+    "answer": 98,
+    "observed": "accepted",
+    "outcome": "pass"
+  },
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "previousantimalarial_daysfirst",
+    "case": 1,
+    "given": {},
+    "question": "previousantimalarial_daysfirst",
+    "expected": "accepted",
+    "answer": 0,
+    "observed": "accepted",
+    "outcome": "pass"
+  },
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "previousantimalarial_daysfirst",
+    "case": 2,
+    "given": {},
+    "question": "previousantimalarial_daysfirst",
+    "expected": "accepted",
+    "answer": 98,
+    "observed": "accepted",
+    "outcome": "pass"
+  },
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "previousantimalarial_dayslast",
+    "case": 1,
+    "given": {},
+    "question": "previousantimalarial_dayslast",
+    "expected": "accepted",
+    "answer": 0,
+    "observed": "accepted",
+    "outcome": "pass"
+  },
+  {
+    "form": "exitinterview_generic_updated_02_2025.xlsx",
+    "requirement": "previousantimalarial_dayslast",
+    "case": 2,
+    "given": {},
+    "question": "previousantimalarial_dayslast",
+    "expected": "accepted",
+    "answer": 98,
+    "observed": "accepted",
+    "outcome": "pass"
+  }
+]

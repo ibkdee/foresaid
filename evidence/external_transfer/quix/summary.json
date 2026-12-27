@@ -1,0 +1,160 @@
+[
+  {
+    "suite": "published_full",
+    "runner": "ordinary",
+    "cases": 62,
+    "detected": 8,
+    "programs": 8,
+    "false_alarms": 2,
+    "unsupported": 0,
+    "timeouts": 15,
+    "detected_names": [
+      "bitcount",
+      "find_first_in_sorted",
+      "find_in_sorted",
+      "is_valid_parenthesization",
+      "lcs_length",
+      "levenshtein",
+      "max_sublist_sum",
+      "mergesort"
+    ]
+  },
+  {
+    "suite": "published_full",
+    "runner": "foresaid",
+    "cases": 62,
+    "detected": 8,
+    "programs": 8,
+    "false_alarms": 2,
+    "unsupported": 0,
+    "timeouts": 15,
+    "detected_names": [
+      "bitcount",
+      "find_first_in_sorted",
+      "find_in_sorted",
+      "is_valid_parenthesization",
+      "lcs_length",
+      "levenshtein",
+      "max_sublist_sum",
+      "mergesort"
+    ]
+  },
+  {
+    "suite": "published_matched",
+    "runner": "ordinary",
+    "cases": 38,
+    "detected": 8,
+    "programs": 8,
+    "false_alarms": 2,
+    "unsupported": 0,
+    "timeouts": 11,
+    "detected_names": [
+      "bitcount",
+      "find_first_in_sorted",
+      "find_in_sorted",
+      "is_valid_parenthesization",
+      "lcs_length",
+      "levenshtein",
+      "max_sublist_sum",
+      "mergesort"
+    ]
+  },
+  {
+    "suite": "published_matched",
+    "runner": "foresaid",
+    "cases": 38,
+    "detected": 8,
+    "programs": 8,
+    "false_alarms": 2,
+    "unsupported": 0,
+    "timeouts": 11,
+    "detected_names": [
+      "bitcount",
+      "find_first_in_sorted",
+      "find_in_sorted",
+      "is_valid_parenthesization",
+      "lcs_length",
+      "levenshtein",
+      "max_sublist_sum",
+      "mergesort"
+    ]
+  },
+  {
+    "suite": "ai_matched",
+    "runner": "ordinary",
+    "cases": 38,
+    "detected": 7,
+    "programs": 8,
+    "false_alarms": 2,
+    "unsupported": 0,
+    "timeouts": 4,
+    "detected_names": [
+      "bitcount",
+      "find_first_in_sorted",
+      "find_in_sorted",
+      "lcs_length",
+      "levenshtein",
+      "max_sublist_sum",
+      "mergesort"
+    ]
+  },
+  {
+    "suite": "ai_matched",
+    "runner": "foresaid",
+    "cases": 38,
+    "detected": 7,
+    "programs": 8,
+    "false_alarms": 2,
+    "unsupported": 0,
+    "timeouts": 4,
+    "detected_names": [
+      "bitcount",
+      "find_first_in_sorted",
+      "find_in_sorted",
+      "lcs_length",
+      "levenshtein",
+      "max_sublist_sum",
+      "mergesort"
+    ]
+  },
+  {
+    "suite": "ai_full",
+    "runner": "ordinary",
+    "cases": 40,
+    "detected": 8,
+    "programs": 8,
+    "false_alarms": 2,
+    "unsupported": 0,
+    "timeouts": 4,
+    "detected_names": [
+      "bitcount",
+      "find_first_in_sorted",
+      "find_in_sorted",
+      "is_valid_parenthesization",
+      "lcs_length",
+      "levenshtein",
+      "max_sublist_sum",
+      "mergesort"
+    ]
+  },
+  {
+    "suite": "ai_full",
+    "runner": "foresaid",
+    "cases": 40,
+    "detected": 8,
+    "programs": 8,
+    "false_alarms": 2,
+    "unsupported": 0,
+    "timeouts": 4,
+    "detected_names": [
+      "bitcount",
+      "find_first_in_sorted",
+      "find_in_sorted",
+      "is_valid_parenthesization",
+      "lcs_length",
+      "levenshtein",
+      "max_sublist_sum",
+      "mergesort"
+    ]
+  }
+]

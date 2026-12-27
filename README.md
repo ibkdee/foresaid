@@ -104,3 +104,6 @@ Version 0.1.1 checks question visibility, answer constraints and function result
 ## Licence
 
 Software: Apache-2.0. Example forms and expectations: CC0. `evidence/external_trial/PMA_LICENSE.txt` covers PMA's test assertions.
+
+
+**External transfer.** See [reproducible comparisons on eight QuixBugs programs and five CDC forms](evidence/external_transfer/README.md). Existing test suites provide a strong baseline; the pilot does not establish Foresaid's superiority or independent human validation.
