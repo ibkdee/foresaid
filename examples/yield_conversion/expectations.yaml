@@ -1,0 +1,13 @@
+title: Crop yield conversion (synthetic example)
+kind: python
+requirements:
+  - id: Y1
+    text: Yield is reported in tonnes per hectare. One hectare is 2.471054 acres.
+    source: Analysis plan, section 4
+    cases:
+      - {given: {kilograms: 1000, acres: 2.471054}, expect: 1.0, tolerance: 0.000001}
+  - id: Y2
+    text: A plot with no area is an error, never a zero yield.
+    source: Analysis plan, section 4
+    cases:
+      - {given: {kilograms: 500, acres: 0}, expect: raises ValueError}

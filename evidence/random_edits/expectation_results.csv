@@ -1,0 +1,45 @@
+requirement,question,column,edit,old,new,validator,meaning,expectations
+S01,healthFacility,constraint,comparison,count-selected(.)<=3,count-selected(.)<3,accepts,changed,flagged
+S01,healthFacility,constraint,number,count-selected(.)<=3,count-selected(.)<=2,accepts,changed,flagged
+S01,healthFacility,constraint,number,count-selected(.)<=3,count-selected(.)<=4,accepts,changed,flagged
+S02,reasonForNoHealthVisit,constraint,comparison,count-selected(.)<=3,count-selected(.)<3,accepts,changed,flagged
+S02,reasonForNoHealthVisit,constraint,number,count-selected(.)<=3,count-selected(.)<=2,accepts,changed,flagged
+S02,reasonForNoHealthVisit,constraint,number,count-selected(.)<=3,count-selected(.)<=4,accepts,changed,flagged
+S03,diseases,constraint,comparison,count-selected(.)<=3,count-selected(.)<3,accepts,changed,flagged
+S03,diseases,constraint,number,count-selected(.)<=3,count-selected(.)<=2,accepts,changed,flagged
+S03,diseases,constraint,number,count-selected(.)<=3,count-selected(.)<=4,accepts,changed,flagged
+S04,internetType,relevant,comparison,${internetHH} = 1,${internetHH} != 1,accepts,changed,flagged
+S04,internetType,relevant,number,${internetHH} = 1,${internetHH} = 0,accepts,changed,flagged
+S04,internetType,relevant,number,${internetHH} = 1,${internetHH} = 2,accepts,changed,flagged
+S04,internetType,relevant,wrong question,${internetHH} = 1,${healthVisit} = 1,accepts,changed,flagged
+S05,healthFacility,relevant,comparison,${healthVisit} = 1,${healthVisit} != 1,accepts,changed,flagged
+S05,healthFacility,relevant,number,${healthVisit} = 1,${healthVisit} = 0,accepts,changed,flagged
+S05,healthFacility,relevant,number,${healthVisit} = 1,${healthVisit} = 2,accepts,changed,flagged
+S05,healthFacility,relevant,wrong question,${healthVisit} = 1,${internetHH} = 1,accepts,changed,flagged
+S06,reasonForNoHealthVisit,relevant,comparison,${healthVisit} = 2,${healthVisit} != 2,accepts,changed,flagged
+S06,reasonForNoHealthVisit,relevant,number,${healthVisit} = 2,${healthVisit} = 1,accepts,changed,flagged
+S06,reasonForNoHealthVisit,relevant,number,${healthVisit} = 2,${healthVisit} = 3,accepts,changed,flagged
+S06,reasonForNoHealthVisit,relevant,wrong question,${healthVisit} = 2,${internetHH} = 2,accepts,changed,flagged
+W01,consented,relevant,answer,"selected(${Id10013}, 'yes')","selected(${Id10013}, 'no')",accepts,changed,flagged
+W02,age_neonate_days,constraint,and/or,.>=0 and .<=27,.>=0 or .<=27,accepts,changed,flagged
+W02,age_neonate_days,constraint,comparison,.>=0 and .<=27,.>0 and .<=27,accepts,changed,flagged
+W02,age_neonate_days,constraint,comparison,.>=0 and .<=27,.>=0 and .<27,accepts,changed,flagged
+W02,age_neonate_days,constraint,number,.>=0 and .<=27,.>=-1 and .<=27,accepts,changed,flagged
+W02,age_neonate_days,constraint,number,.>=0 and .<=27,.>=0 and .<=26,accepts,changed,flagged
+W02,age_neonate_days,constraint,number,.>=0 and .<=27,.>=0 and .<=28,accepts,changed,flagged
+W02,age_neonate_days,constraint,number,.>=0 and .<=27,.>=1 and .<=27,accepts,changed,flagged
+W03,age_adult,constraint,and/or,.>11 and .<120,.>11 or .<120,accepts,changed,flagged
+W03,age_adult,constraint,comparison,.>11 and .<120,.>11 and .<=120,accepts,changed,missed
+W03,age_adult,constraint,comparison,.>11 and .<120,.>=11 and .<120,accepts,changed,flagged
+W03,age_adult,constraint,number,.>11 and .<120,.>10 and .<120,accepts,changed,flagged
+W03,age_adult,constraint,number,.>11 and .<120,.>11 and .<119,accepts,changed,flagged
+W03,age_adult,constraint,number,.>11 and .<120,.>11 and .<121,accepts,changed,missed
+W03,age_adult,constraint,number,.>11 and .<120,.>12 and .<120,accepts,changed,flagged
+W04,age_child_months,constraint,and/or,.>0 and .<=59,.>0 or .<=59,accepts,changed,flagged
+W04,age_child_months,constraint,comparison,.>0 and .<=59,.>0 and .<59,accepts,changed,flagged
+W04,age_child_months,constraint,comparison,.>0 and .<=59,.>=0 and .<=59,accepts,changed,flagged
+W04,age_child_months,constraint,number,.>0 and .<=59,.>-1 and .<=59,accepts,changed,flagged
+W04,age_child_months,constraint,number,.>0 and .<=59,.>0 and .<=58,accepts,changed,flagged
+W04,age_child_months,constraint,number,.>0 and .<=59,.>0 and .<=60,accepts,changed,flagged
+W04,age_child_months,constraint,number,.>0 and .<=59,.>1 and .<=59,accepts,changed,flagged
+P01,ever_birth,relevant,comparison,${sex} != 'm',${sex} = 'm',accepts,changed,flagged

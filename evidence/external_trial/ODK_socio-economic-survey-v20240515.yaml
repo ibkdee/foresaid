@@ -1,0 +1,178 @@
+title: ODK_socio-economic-survey-v20240515
+kind: xlsform
+requirements:
+- id: S01
+  text: No more than three health facilities can be chosen.
+  source: 'Published constraint_message: Up to 3 options can be selected'
+  cases:
+  - given:
+      healthVisit: '1'
+    question: healthFacility
+    answer:
+    - '1'
+    expect: accepted
+  - given:
+      healthVisit: '1'
+    question: healthFacility
+    answer:
+    - '1'
+    - '2'
+    expect: accepted
+  - given:
+      healthVisit: '1'
+    question: healthFacility
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    expect: accepted
+  - given:
+      healthVisit: '1'
+    question: healthFacility
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    expect: refused
+  - given:
+      healthVisit: '1'
+    question: healthFacility
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    expect: refused
+- id: S02
+  text: No more than three reasons for not visiting can be chosen.
+  source: 'Published constraint_message: Up to 3 options can be selected'
+  cases:
+  - given:
+      healthVisit: '2'
+    question: reasonForNoHealthVisit
+    answer:
+    - '1'
+    expect: accepted
+  - given:
+      healthVisit: '2'
+    question: reasonForNoHealthVisit
+    answer:
+    - '1'
+    - '2'
+    expect: accepted
+  - given:
+      healthVisit: '2'
+    question: reasonForNoHealthVisit
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    expect: accepted
+  - given:
+      healthVisit: '2'
+    question: reasonForNoHealthVisit
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    expect: refused
+  - given:
+      healthVisit: '2'
+    question: reasonForNoHealthVisit
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    expect: refused
+- id: S03
+  text: No more than three diseases can be chosen.
+  source: 'Published constraint_message: Up to 3 options can be selected'
+  cases:
+  - given: {}
+    question: diseases
+    answer:
+    - '1'
+    expect: accepted
+  - given: {}
+    question: diseases
+    answer:
+    - '1'
+    - '2'
+    expect: accepted
+  - given: {}
+    question: diseases
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    expect: accepted
+  - given: {}
+    question: diseases
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    expect: refused
+  - given: {}
+    question: diseases
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    expect: refused
+- id: S04
+  text: Type of internet is asked only of households with internet.
+  source: Published question wording and choice labels; inferred route, not independent human adjudication
+  cases:
+  - given:
+      internetHH: '1'
+    question: internetType
+    expect: visible
+  - given:
+      internetHH: '2'
+    question: internetType
+    expect: hidden
+  - given:
+      internetHH: '3'
+    question: internetType
+    expect: hidden
+- id: S05
+  text: Health facility is asked only of those who made a visit.
+  source: Published question wording and choice labels; inferred route, not independent human adjudication
+  cases:
+  - given:
+      healthVisit: '1'
+    question: healthFacility
+    expect: visible
+  - given:
+      healthVisit: '2'
+    question: healthFacility
+    expect: hidden
+  - given:
+      healthVisit: '3'
+    question: healthFacility
+    expect: hidden
+- id: S06
+  text: Reason for no visit is asked only of those who made none.
+  source: Published question wording and choice labels; inferred route, not independent human adjudication
+  cases:
+  - given:
+      healthVisit: '1'
+    question: reasonForNoHealthVisit
+    expect: hidden
+  - given:
+      healthVisit: '2'
+    question: reasonForNoHealthVisit
+    expect: visible
+  - given:
+      healthVisit: '3'
+    question: reasonForNoHealthVisit
+    expect: hidden

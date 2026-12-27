@@ -1,0 +1,36 @@
+title: 'ODK_socio-economic-survey-v20240515: what the instructions say'
+kind: xlsform
+requirements:
+- id: healthFacility
+  text: Type of facility accessed?
+  source: 'On-screen instruction: Select top 3'
+  cases:
+  - question: healthFacility
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    expect: accepted
+- id: reasonForNoHealthVisit
+  text: Reason for not accessing health facility?
+  source: 'On-screen instruction: Select top 4'
+  cases:
+  - question: reasonForNoHealthVisit
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    expect: accepted
+- id: diseases
+  text: Have they been diagnosed and prescribed a medicine for any diseases?
+  source: 'On-screen instruction: Select top 5'
+  cases:
+  - question: diseases
+    answer:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    expect: accepted

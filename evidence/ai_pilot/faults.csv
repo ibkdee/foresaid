@@ -1,0 +1,33 @@
+form,question,column,edit,old,new
+farm,bags,relevant,wrong question,${main_crop} = 'maize' or ${second_crop} = 'maize',${second_crop} = 'maize' or ${second_crop} = 'maize'
+farm,age,constraint,number,. >= 18 and . <= 99,. >= 18 and . <= 100
+farm,fert_bags,constraint,comparison,. >= 1 and . <= 50,. > 1 and . <= 50
+farm,second_crop,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none'
+farm,rent_months,constraint,comparison,. >= 1 and . <= 60,. > 1 and . <= 60
+farm,fert_bags,relevant,comparison,${fertiliser} = 'yes',${fertiliser} != 'yes'
+farm,fertiliser,relevant,wrong question,${main_crop} != 'none',${second_crop} != 'none'
+farm,sold,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none'
+clinic,malaria_test,relevant,comparison,${fever} = 'yes' or ${pregnant} = 'yes',${fever} = 'yes' or ${pregnant} != 'yes'
+clinic,guardian,relevant,wrong question,${age} < 18,${weeks} < 18
+clinic,wait,constraint,and/or,. >= 0 and . <= 600,. >= 0 or . <= 600
+clinic,age,constraint,comparison,. >= 0 and . <= 110,. > 0 and . <= 110
+clinic,wait,relevant,comparison,${visit} != 'emergency',${visit} = 'emergency'
+clinic,weeks,relevant,answer,${pregnant} = 'yes',${pregnant} = 'no'
+clinic,weeks,constraint,and/or,. >= 1 and . <= 42,. >= 1 or . <= 42
+clinic,pregnant,relevant,number,${sex} = 'female' and ${age} >= 12 and ${age} <= 49,${sex} = 'female' and ${age} >= 11 and ${age} <= 49
+school,work_hours,constraint,and/or,. >= 1 and . <= 84,. >= 1 or . <= 84
+school,bus_fare,constraint,comparison,. >= 50 and . <= 5000,. > 50 and . <= 5000
+school,works,relevant,comparison,${age} >= 10,${age} > 10
+school,primary_class,relevant,comparison,${level} = 'primary',${level} != 'primary'
+school,absent,constraint,and/or,. >= 0 and . <= 10,. >= 0 or . <= 10
+school,absent,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled'
+school,secondary_class,relevant,comparison,${level} = 'secondary',${level} != 'secondary'
+school,travel,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled'
+loan,rate,relevant,and/or,${source} = 'bank' or ${source} = 'cooperative',${source} = 'bank' and ${source} = 'cooperative'
+loan,status,relevant,comparison,${source} != 'none',${source} = 'none'
+loan,collateral,relevant,comparison,${source} = 'bank',${source} != 'bank'
+loan,missed,constraint,comparison,. >= 0 and . <= 60,. >= 0 and . < 60
+loan,members,constraint,number,. >= 1 and . <= 30,. >= 2 and . <= 30
+loan,contacted,relevant,wrong question,${missed} >= 3,${months_left} >= 3
+loan,refused,relevant,comparison,${source} = 'none',${source} != 'none'
+loan,missed,relevant,and/or,${status} = 'repaying' or ${status} = 'defaulted',${status} = 'repaying' and ${status} = 'defaulted'

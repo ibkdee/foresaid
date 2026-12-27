@@ -1,0 +1,53 @@
+id,form,type,validator,expectations
+S01,ODK_socio-economic-survey-v20240515,as published,accepts,matches
+S02,ODK_socio-economic-survey-v20240515,as published,accepts,matches
+S03,ODK_socio-economic-survey-v20240515,as published,accepts,matches
+S04,ODK_socio-economic-survey-v20240515,as published,accepts,matches
+S05,ODK_socio-economic-survey-v20240515,as published,accepts,matches
+S06,ODK_socio-economic-survey-v20240515,as published,accepts,matches
+P01,PMA_ShortForm,as published,accepts,matches
+W01,ODK_whova_form,as published,accepts,matches
+W02,ODK_whova_form,as published,accepts,matches
+W03,ODK_whova_form,as published,accepts,matches
+W04,ODK_whova_form,as published,accepts,matches
+P02,PMA_XformTest1,as published,accepts,unsupported
+P03,PMA_XformTest1,as published,accepts,unsupported
+P01_1,PMA_ShortForm,changed meaning,accepts,contradicts the requirement
+P01_2,PMA_ShortForm,changed meaning,accepts,contradicts the requirement
+P01_3,PMA_ShortForm,same meaning,accepts,matches
+P02_1,PMA_XformTest1,changed meaning,accepts,unsupported
+P02_2,PMA_XformTest1,changed meaning,accepts,unsupported
+P02_3,PMA_XformTest1,same meaning,accepts,unsupported
+P03_1,PMA_XformTest1,changed meaning,accepts,unsupported
+P03_2,PMA_XformTest1,changed meaning,accepts,unsupported
+P03_3,PMA_XformTest1,same meaning,accepts,unsupported
+S01_1,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S01_2,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S01_3,ODK_socio-economic-survey-v20240515,same meaning,accepts,matches
+S02_1,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S02_2,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S02_3,ODK_socio-economic-survey-v20240515,same meaning,accepts,matches
+S03_1,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S03_2,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S03_3,ODK_socio-economic-survey-v20240515,same meaning,accepts,matches
+S04_1,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S04_2,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S04_3,ODK_socio-economic-survey-v20240515,same meaning,accepts,matches
+S05_1,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S05_2,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S05_3,ODK_socio-economic-survey-v20240515,same meaning,accepts,matches
+S06_1,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S06_2,ODK_socio-economic-survey-v20240515,changed meaning,accepts,contradicts the requirement
+S06_3,ODK_socio-economic-survey-v20240515,same meaning,accepts,matches
+W01_1,ODK_whova_form,changed meaning,accepts,contradicts the requirement
+W01_2,ODK_whova_form,changed meaning,accepts,contradicts the requirement
+W01_3,ODK_whova_form,same meaning,accepts,matches
+W02_1,ODK_whova_form,changed meaning,accepts,contradicts the requirement
+W02_2,ODK_whova_form,changed meaning,accepts,contradicts the requirement
+W02_3,ODK_whova_form,same meaning,accepts,matches
+W03_1,ODK_whova_form,changed meaning,accepts,contradicts the requirement
+W03_2,ODK_whova_form,changed meaning,accepts,matches
+W03_3,ODK_whova_form,same meaning,accepts,matches
+W04_1,ODK_whova_form,changed meaning,accepts,contradicts the requirement
+W04_2,ODK_whova_form,changed meaning,accepts,contradicts the requirement
+W04_3,ODK_whova_form,same meaning,accepts,matches

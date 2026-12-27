@@ -1,0 +1,47 @@
+[
+{"given": {}, "question": "age", "answer": 0, "expect": "accepted"},
+{"given": {}, "question": "age", "answer": 110, "expect": "accepted"},
+{"given": {}, "question": "age", "answer": -1, "expect": "refused"},
+{"given": {}, "question": "age", "answer": 111, "expect": "refused"},
+
+{"given": {"age": 12, "sex": "female"}, "question": "pregnant", "expect": "visible"},
+{"given": {"age": 11, "sex": "female"}, "question": "pregnant", "expect": "hidden"},
+{"given": {"age": 50, "sex": "female"}, "question": "pregnant", "expect": "hidden"},
+{"given": {"age": 30, "sex": "male"}, "question": "pregnant", "expect": "hidden"},
+
+{"given": {"age": 49, "sex": "female", "pregnant": "yes"}, "question": "weeks", "expect": "visible"},
+{"given": {"age": 30, "sex": "female", "pregnant": "no"}, "question": "weeks", "expect": "hidden"},
+{"given": {"age": 30, "sex": "male"}, "question": "weeks", "expect": "hidden"},
+{"given": {"age": 50, "sex": "female"}, "question": "weeks", "expect": "hidden"},
+
+{"given": {"age": 12, "sex": "female", "pregnant": "yes"}, "question": "weeks", "answer": 1, "expect": "accepted"},
+{"given": {"age": 49, "sex": "female", "pregnant": "yes"}, "question": "weeks", "answer": 42, "expect": "accepted"},
+{"given": {"age": 30, "sex": "female", "pregnant": "yes"}, "question": "weeks", "answer": 0, "expect": "refused"},
+{"given": {"age": 30, "sex": "female", "pregnant": "yes"}, "question": "weeks", "answer": 43, "expect": "refused"},
+
+{"given": {"visit": "walk_in"}, "question": "wait", "expect": "visible"},
+{"given": {"visit": "booked"}, "question": "wait", "expect": "visible"},
+{"given": {"visit": "emergency"}, "question": "wait", "expect": "hidden"},
+
+{"given": {"visit": "walk_in"}, "question": "wait", "answer": 0, "expect": "accepted"},
+{"given": {"visit": "booked"}, "question": "wait", "answer": 600, "expect": "accepted"},
+{"given": {"visit": "walk_in"}, "question": "wait", "answer": -1, "expect": "refused"},
+{"given": {"visit": "booked"}, "question": "wait", "answer": 601, "expect": "refused"},
+
+{"given": {"age": 0}, "question": "guardian", "expect": "visible"},
+{"given": {"age": 17}, "question": "guardian", "expect": "visible"},
+{"given": {"age": 18}, "question": "guardian", "expect": "hidden"},
+
+{"given": {"fever": "yes"}, "question": "fever_days", "expect": "visible"},
+{"given": {"fever": "no"}, "question": "fever_days", "expect": "hidden"},
+
+{"given": {"fever": "yes"}, "question": "fever_days", "answer": 1, "expect": "accepted"},
+{"given": {"fever": "yes"}, "question": "fever_days", "answer": 30, "expect": "accepted"},
+{"given": {"fever": "yes"}, "question": "fever_days", "answer": 0, "expect": "refused"},
+{"given": {"fever": "yes"}, "question": "fever_days", "answer": 31, "expect": "refused"},
+
+{"given": {"age": 30, "sex": "male", "fever": "yes", "fever_days": 3}, "question": "malaria_test", "expect": "visible"},
+{"given": {"age": 25, "sex": "female", "pregnant": "yes", "weeks": 20, "fever": "no"}, "question": "malaria_test", "expect": "visible"},
+{"given": {"age": 25, "sex": "female", "pregnant": "yes", "weeks": 20, "fever": "yes", "fever_days": 3}, "question": "malaria_test", "expect": "visible"},
+{"given": {"age": 30, "sex": "male", "fever": "no"}, "question": "malaria_test", "expect": "hidden"}
+]

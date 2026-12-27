@@ -1,0 +1,12 @@
+# What a test writer records after reading faulty.xlsx and taking its logic as intended.
+title: Trade module, expectations derived from the faulty form
+kind: xlsform
+requirements:
+  - id: T1
+    text: import_value is shown when exports is yes
+    source: Read off the relevant column of faulty.xlsx
+    cases:
+      - {given: {imports: "yes", exports: "no"},  question: import_value, expect: hidden}
+      - {given: {imports: "no",  exports: "yes"}, question: import_value, expect: visible}
+      - {given: {imports: "yes", exports: "yes"}, question: import_value, expect: visible}
+      - {given: {imports: "no",  exports: "no"},  question: import_value, expect: hidden}

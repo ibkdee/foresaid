@@ -1,0 +1,193 @@
+form,condition,model,run,question,column,edit,old,new,caught
+farm,BOTH,haiku,r01,bags,relevant,wrong question,${main_crop} = 'maize' or ${second_crop} = 'maize',${second_crop} = 'maize' or ${second_crop} = 'maize',1
+farm,BOTH,haiku,r01,age,constraint,number,. >= 18 and . <= 99,. >= 18 and . <= 100,1
+farm,BOTH,haiku,r01,fert_bags,constraint,comparison,. >= 1 and . <= 50,. > 1 and . <= 50,1
+farm,BOTH,haiku,r01,second_crop,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+farm,BOTH,haiku,r01,rent_months,constraint,comparison,. >= 1 and . <= 60,. > 1 and . <= 60,1
+farm,BOTH,haiku,r01,fert_bags,relevant,comparison,${fertiliser} = 'yes',${fertiliser} != 'yes',1
+farm,BOTH,haiku,r01,fertiliser,relevant,wrong question,${main_crop} != 'none',${second_crop} != 'none',1
+farm,BOTH,haiku,r01,sold,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+school,BOTH,haiku,r02,work_hours,constraint,and/or,. >= 1 and . <= 84,. >= 1 or . <= 84,1
+school,BOTH,haiku,r02,bus_fare,constraint,comparison,. >= 50 and . <= 5000,. > 50 and . <= 5000,1
+school,BOTH,haiku,r02,works,relevant,comparison,${age} >= 10,${age} > 10,1
+school,BOTH,haiku,r02,primary_class,relevant,comparison,${level} = 'primary',${level} != 'primary',1
+school,BOTH,haiku,r02,absent,constraint,and/or,. >= 0 and . <= 10,. >= 0 or . <= 10,1
+school,BOTH,haiku,r02,absent,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+school,BOTH,haiku,r02,secondary_class,relevant,comparison,${level} = 'secondary',${level} != 'secondary',1
+school,BOTH,haiku,r02,travel,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+clinic,FORM,sonnet,r03,malaria_test,relevant,comparison,${fever} = 'yes' or ${pregnant} = 'yes',${fever} = 'yes' or ${pregnant} != 'yes',1
+clinic,FORM,sonnet,r03,guardian,relevant,wrong question,${age} < 18,${weeks} < 18,1
+clinic,FORM,sonnet,r03,wait,constraint,and/or,. >= 0 and . <= 600,. >= 0 or . <= 600,0
+clinic,FORM,sonnet,r03,age,constraint,comparison,. >= 0 and . <= 110,. > 0 and . <= 110,1
+clinic,FORM,sonnet,r03,wait,relevant,comparison,${visit} != 'emergency',${visit} = 'emergency',0
+clinic,FORM,sonnet,r03,weeks,relevant,answer,${pregnant} = 'yes',${pregnant} = 'no',1
+clinic,FORM,sonnet,r03,weeks,constraint,and/or,. >= 1 and . <= 42,. >= 1 or . <= 42,1
+clinic,FORM,sonnet,r03,pregnant,relevant,number,${sex} = 'female' and ${age} >= 12 and ${age} <= 49,${sex} = 'female' and ${age} >= 11 and ${age} <= 49,0
+school,BOTH,sonnet,r04,work_hours,constraint,and/or,. >= 1 and . <= 84,. >= 1 or . <= 84,1
+school,BOTH,sonnet,r04,bus_fare,constraint,comparison,. >= 50 and . <= 5000,. > 50 and . <= 5000,1
+school,BOTH,sonnet,r04,works,relevant,comparison,${age} >= 10,${age} > 10,1
+school,BOTH,sonnet,r04,primary_class,relevant,comparison,${level} = 'primary',${level} != 'primary',1
+school,BOTH,sonnet,r04,absent,constraint,and/or,. >= 0 and . <= 10,. >= 0 or . <= 10,1
+school,BOTH,sonnet,r04,absent,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+school,BOTH,sonnet,r04,secondary_class,relevant,comparison,${level} = 'secondary',${level} != 'secondary',1
+school,BOTH,sonnet,r04,travel,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+clinic,BOTH,sonnet,r05,malaria_test,relevant,comparison,${fever} = 'yes' or ${pregnant} = 'yes',${fever} = 'yes' or ${pregnant} != 'yes',1
+clinic,BOTH,sonnet,r05,guardian,relevant,wrong question,${age} < 18,${weeks} < 18,1
+clinic,BOTH,sonnet,r05,wait,constraint,and/or,. >= 0 and . <= 600,. >= 0 or . <= 600,1
+clinic,BOTH,sonnet,r05,age,constraint,comparison,. >= 0 and . <= 110,. > 0 and . <= 110,1
+clinic,BOTH,sonnet,r05,wait,relevant,comparison,${visit} != 'emergency',${visit} = 'emergency',1
+clinic,BOTH,sonnet,r05,weeks,relevant,answer,${pregnant} = 'yes',${pregnant} = 'no',1
+clinic,BOTH,sonnet,r05,weeks,constraint,and/or,. >= 1 and . <= 42,. >= 1 or . <= 42,1
+clinic,BOTH,sonnet,r05,pregnant,relevant,number,${sex} = 'female' and ${age} >= 12 and ${age} <= 49,${sex} = 'female' and ${age} >= 11 and ${age} <= 49,1
+clinic,BRIEF,haiku,r06,malaria_test,relevant,comparison,${fever} = 'yes' or ${pregnant} = 'yes',${fever} = 'yes' or ${pregnant} != 'yes',1
+clinic,BRIEF,haiku,r06,guardian,relevant,wrong question,${age} < 18,${weeks} < 18,1
+clinic,BRIEF,haiku,r06,wait,constraint,and/or,. >= 0 and . <= 600,. >= 0 or . <= 600,1
+clinic,BRIEF,haiku,r06,age,constraint,comparison,. >= 0 and . <= 110,. > 0 and . <= 110,1
+clinic,BRIEF,haiku,r06,wait,relevant,comparison,${visit} != 'emergency',${visit} = 'emergency',1
+clinic,BRIEF,haiku,r06,weeks,relevant,answer,${pregnant} = 'yes',${pregnant} = 'no',1
+clinic,BRIEF,haiku,r06,weeks,constraint,and/or,. >= 1 and . <= 42,. >= 1 or . <= 42,1
+clinic,BRIEF,haiku,r06,pregnant,relevant,number,${sex} = 'female' and ${age} >= 12 and ${age} <= 49,${sex} = 'female' and ${age} >= 11 and ${age} <= 49,1
+loan,FORM,haiku,r07,rate,relevant,and/or,${source} = 'bank' or ${source} = 'cooperative',${source} = 'bank' and ${source} = 'cooperative',1
+loan,FORM,haiku,r07,status,relevant,comparison,${source} != 'none',${source} = 'none',1
+loan,FORM,haiku,r07,collateral,relevant,comparison,${source} = 'bank',${source} != 'bank',0
+loan,FORM,haiku,r07,missed,constraint,comparison,. >= 0 and . <= 60,. >= 0 and . < 60,0
+loan,FORM,haiku,r07,members,constraint,number,. >= 1 and . <= 30,. >= 2 and . <= 30,0
+loan,FORM,haiku,r07,contacted,relevant,wrong question,${missed} >= 3,${months_left} >= 3,0
+loan,FORM,haiku,r07,refused,relevant,comparison,${source} = 'none',${source} != 'none',0
+loan,FORM,haiku,r07,missed,relevant,and/or,${status} = 'repaying' or ${status} = 'defaulted',${status} = 'repaying' and ${status} = 'defaulted',1
+loan,BRIEF,sonnet,r08,rate,relevant,and/or,${source} = 'bank' or ${source} = 'cooperative',${source} = 'bank' and ${source} = 'cooperative',1
+loan,BRIEF,sonnet,r08,status,relevant,comparison,${source} != 'none',${source} = 'none',1
+loan,BRIEF,sonnet,r08,collateral,relevant,comparison,${source} = 'bank',${source} != 'bank',1
+loan,BRIEF,sonnet,r08,missed,constraint,comparison,. >= 0 and . <= 60,. >= 0 and . < 60,1
+loan,BRIEF,sonnet,r08,members,constraint,number,. >= 1 and . <= 30,. >= 2 and . <= 30,1
+loan,BRIEF,sonnet,r08,contacted,relevant,wrong question,${missed} >= 3,${months_left} >= 3,1
+loan,BRIEF,sonnet,r08,refused,relevant,comparison,${source} = 'none',${source} != 'none',1
+loan,BRIEF,sonnet,r08,missed,relevant,and/or,${status} = 'repaying' or ${status} = 'defaulted',${status} = 'repaying' and ${status} = 'defaulted',1
+loan,BRIEF,haiku,r09,rate,relevant,and/or,${source} = 'bank' or ${source} = 'cooperative',${source} = 'bank' and ${source} = 'cooperative',1
+loan,BRIEF,haiku,r09,status,relevant,comparison,${source} != 'none',${source} = 'none',1
+loan,BRIEF,haiku,r09,collateral,relevant,comparison,${source} = 'bank',${source} != 'bank',1
+loan,BRIEF,haiku,r09,missed,constraint,comparison,. >= 0 and . <= 60,. >= 0 and . < 60,1
+loan,BRIEF,haiku,r09,members,constraint,number,. >= 1 and . <= 30,. >= 2 and . <= 30,1
+loan,BRIEF,haiku,r09,contacted,relevant,wrong question,${missed} >= 3,${months_left} >= 3,1
+loan,BRIEF,haiku,r09,refused,relevant,comparison,${source} = 'none',${source} != 'none',1
+loan,BRIEF,haiku,r09,missed,relevant,and/or,${status} = 'repaying' or ${status} = 'defaulted',${status} = 'repaying' and ${status} = 'defaulted',1
+farm,FORM,haiku,r10,bags,relevant,wrong question,${main_crop} = 'maize' or ${second_crop} = 'maize',${second_crop} = 'maize' or ${second_crop} = 'maize',1
+farm,FORM,haiku,r10,age,constraint,number,. >= 18 and . <= 99,. >= 18 and . <= 100,0
+farm,FORM,haiku,r10,fert_bags,constraint,comparison,. >= 1 and . <= 50,. > 1 and . <= 50,0
+farm,FORM,haiku,r10,second_crop,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+farm,FORM,haiku,r10,rent_months,constraint,comparison,. >= 1 and . <= 60,. > 1 and . <= 60,0
+farm,FORM,haiku,r10,fert_bags,relevant,comparison,${fertiliser} = 'yes',${fertiliser} != 'yes',1
+farm,FORM,haiku,r10,fertiliser,relevant,wrong question,${main_crop} != 'none',${second_crop} != 'none',1
+farm,FORM,haiku,r10,sold,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+loan,FORM,sonnet,r11,rate,relevant,and/or,${source} = 'bank' or ${source} = 'cooperative',${source} = 'bank' and ${source} = 'cooperative',1
+loan,FORM,sonnet,r11,status,relevant,comparison,${source} != 'none',${source} = 'none',1
+loan,FORM,sonnet,r11,collateral,relevant,comparison,${source} = 'bank',${source} != 'bank',1
+loan,FORM,sonnet,r11,missed,constraint,comparison,. >= 0 and . <= 60,. >= 0 and . < 60,1
+loan,FORM,sonnet,r11,members,constraint,number,. >= 1 and . <= 30,. >= 2 and . <= 30,1
+loan,FORM,sonnet,r11,contacted,relevant,wrong question,${missed} >= 3,${months_left} >= 3,1
+loan,FORM,sonnet,r11,refused,relevant,comparison,${source} = 'none',${source} != 'none',1
+loan,FORM,sonnet,r11,missed,relevant,and/or,${status} = 'repaying' or ${status} = 'defaulted',${status} = 'repaying' and ${status} = 'defaulted',1
+clinic,BRIEF,sonnet,r12,malaria_test,relevant,comparison,${fever} = 'yes' or ${pregnant} = 'yes',${fever} = 'yes' or ${pregnant} != 'yes',1
+clinic,BRIEF,sonnet,r12,guardian,relevant,wrong question,${age} < 18,${weeks} < 18,1
+clinic,BRIEF,sonnet,r12,wait,constraint,and/or,. >= 0 and . <= 600,. >= 0 or . <= 600,1
+clinic,BRIEF,sonnet,r12,age,constraint,comparison,. >= 0 and . <= 110,. > 0 and . <= 110,1
+clinic,BRIEF,sonnet,r12,wait,relevant,comparison,${visit} != 'emergency',${visit} = 'emergency',1
+clinic,BRIEF,sonnet,r12,weeks,relevant,answer,${pregnant} = 'yes',${pregnant} = 'no',1
+clinic,BRIEF,sonnet,r12,weeks,constraint,and/or,. >= 1 and . <= 42,. >= 1 or . <= 42,1
+clinic,BRIEF,sonnet,r12,pregnant,relevant,number,${sex} = 'female' and ${age} >= 12 and ${age} <= 49,${sex} = 'female' and ${age} >= 11 and ${age} <= 49,1
+school,FORM,haiku,r13,work_hours,constraint,and/or,. >= 1 and . <= 84,. >= 1 or . <= 84,1
+school,FORM,haiku,r13,bus_fare,constraint,comparison,. >= 50 and . <= 5000,. > 50 and . <= 5000,0
+school,FORM,haiku,r13,works,relevant,comparison,${age} >= 10,${age} > 10,0
+school,FORM,haiku,r13,primary_class,relevant,comparison,${level} = 'primary',${level} != 'primary',0
+school,FORM,haiku,r13,absent,constraint,and/or,. >= 0 and . <= 10,. >= 0 or . <= 10,0
+school,FORM,haiku,r13,absent,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',0
+school,FORM,haiku,r13,secondary_class,relevant,comparison,${level} = 'secondary',${level} != 'secondary',0
+school,FORM,haiku,r13,travel,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',0
+farm,BRIEF,haiku,r14,bags,relevant,wrong question,${main_crop} = 'maize' or ${second_crop} = 'maize',${second_crop} = 'maize' or ${second_crop} = 'maize',1
+farm,BRIEF,haiku,r14,age,constraint,number,. >= 18 and . <= 99,. >= 18 and . <= 100,1
+farm,BRIEF,haiku,r14,fert_bags,constraint,comparison,. >= 1 and . <= 50,. > 1 and . <= 50,1
+farm,BRIEF,haiku,r14,second_crop,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+farm,BRIEF,haiku,r14,rent_months,constraint,comparison,. >= 1 and . <= 60,. > 1 and . <= 60,1
+farm,BRIEF,haiku,r14,fert_bags,relevant,comparison,${fertiliser} = 'yes',${fertiliser} != 'yes',1
+farm,BRIEF,haiku,r14,fertiliser,relevant,wrong question,${main_crop} != 'none',${second_crop} != 'none',1
+farm,BRIEF,haiku,r14,sold,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+school,FORM,sonnet,r15,work_hours,constraint,and/or,. >= 1 and . <= 84,. >= 1 or . <= 84,1
+school,FORM,sonnet,r15,bus_fare,constraint,comparison,. >= 50 and . <= 5000,. > 50 and . <= 5000,0
+school,FORM,sonnet,r15,works,relevant,comparison,${age} >= 10,${age} > 10,0
+school,FORM,sonnet,r15,primary_class,relevant,comparison,${level} = 'primary',${level} != 'primary',1
+school,FORM,sonnet,r15,absent,constraint,and/or,. >= 0 and . <= 10,. >= 0 or . <= 10,1
+school,FORM,sonnet,r15,absent,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+school,FORM,sonnet,r15,secondary_class,relevant,comparison,${level} = 'secondary',${level} != 'secondary',1
+school,FORM,sonnet,r15,travel,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+farm,BRIEF,sonnet,r16,bags,relevant,wrong question,${main_crop} = 'maize' or ${second_crop} = 'maize',${second_crop} = 'maize' or ${second_crop} = 'maize',1
+farm,BRIEF,sonnet,r16,age,constraint,number,. >= 18 and . <= 99,. >= 18 and . <= 100,1
+farm,BRIEF,sonnet,r16,fert_bags,constraint,comparison,. >= 1 and . <= 50,. > 1 and . <= 50,1
+farm,BRIEF,sonnet,r16,second_crop,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+farm,BRIEF,sonnet,r16,rent_months,constraint,comparison,. >= 1 and . <= 60,. > 1 and . <= 60,1
+farm,BRIEF,sonnet,r16,fert_bags,relevant,comparison,${fertiliser} = 'yes',${fertiliser} != 'yes',1
+farm,BRIEF,sonnet,r16,fertiliser,relevant,wrong question,${main_crop} != 'none',${second_crop} != 'none',1
+farm,BRIEF,sonnet,r16,sold,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+school,BRIEF,sonnet,r17,work_hours,constraint,and/or,. >= 1 and . <= 84,. >= 1 or . <= 84,1
+school,BRIEF,sonnet,r17,bus_fare,constraint,comparison,. >= 50 and . <= 5000,. > 50 and . <= 5000,1
+school,BRIEF,sonnet,r17,works,relevant,comparison,${age} >= 10,${age} > 10,1
+school,BRIEF,sonnet,r17,primary_class,relevant,comparison,${level} = 'primary',${level} != 'primary',1
+school,BRIEF,sonnet,r17,absent,constraint,and/or,. >= 0 and . <= 10,. >= 0 or . <= 10,1
+school,BRIEF,sonnet,r17,absent,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+school,BRIEF,sonnet,r17,secondary_class,relevant,comparison,${level} = 'secondary',${level} != 'secondary',1
+school,BRIEF,sonnet,r17,travel,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+farm,FORM,sonnet,r18,bags,relevant,wrong question,${main_crop} = 'maize' or ${second_crop} = 'maize',${second_crop} = 'maize' or ${second_crop} = 'maize',1
+farm,FORM,sonnet,r18,age,constraint,number,. >= 18 and . <= 99,. >= 18 and . <= 100,0
+farm,FORM,sonnet,r18,fert_bags,constraint,comparison,. >= 1 and . <= 50,. > 1 and . <= 50,1
+farm,FORM,sonnet,r18,second_crop,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+farm,FORM,sonnet,r18,rent_months,constraint,comparison,. >= 1 and . <= 60,. > 1 and . <= 60,1
+farm,FORM,sonnet,r18,fert_bags,relevant,comparison,${fertiliser} = 'yes',${fertiliser} != 'yes',1
+farm,FORM,sonnet,r18,fertiliser,relevant,wrong question,${main_crop} != 'none',${second_crop} != 'none',1
+farm,FORM,sonnet,r18,sold,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+school,BRIEF,haiku,r19,work_hours,constraint,and/or,. >= 1 and . <= 84,. >= 1 or . <= 84,1
+school,BRIEF,haiku,r19,bus_fare,constraint,comparison,. >= 50 and . <= 5000,. > 50 and . <= 5000,1
+school,BRIEF,haiku,r19,works,relevant,comparison,${age} >= 10,${age} > 10,1
+school,BRIEF,haiku,r19,primary_class,relevant,comparison,${level} = 'primary',${level} != 'primary',1
+school,BRIEF,haiku,r19,absent,constraint,and/or,. >= 0 and . <= 10,. >= 0 or . <= 10,1
+school,BRIEF,haiku,r19,absent,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+school,BRIEF,haiku,r19,secondary_class,relevant,comparison,${level} = 'secondary',${level} != 'secondary',1
+school,BRIEF,haiku,r19,travel,relevant,comparison,${level} != 'not_enrolled',${level} = 'not_enrolled',1
+loan,BOTH,sonnet,r20,rate,relevant,and/or,${source} = 'bank' or ${source} = 'cooperative',${source} = 'bank' and ${source} = 'cooperative',1
+loan,BOTH,sonnet,r20,status,relevant,comparison,${source} != 'none',${source} = 'none',1
+loan,BOTH,sonnet,r20,collateral,relevant,comparison,${source} = 'bank',${source} != 'bank',1
+loan,BOTH,sonnet,r20,missed,constraint,comparison,. >= 0 and . <= 60,. >= 0 and . < 60,1
+loan,BOTH,sonnet,r20,members,constraint,number,. >= 1 and . <= 30,. >= 2 and . <= 30,1
+loan,BOTH,sonnet,r20,contacted,relevant,wrong question,${missed} >= 3,${months_left} >= 3,1
+loan,BOTH,sonnet,r20,refused,relevant,comparison,${source} = 'none',${source} != 'none',1
+loan,BOTH,sonnet,r20,missed,relevant,and/or,${status} = 'repaying' or ${status} = 'defaulted',${status} = 'repaying' and ${status} = 'defaulted',1
+clinic,BOTH,haiku,r21,malaria_test,relevant,comparison,${fever} = 'yes' or ${pregnant} = 'yes',${fever} = 'yes' or ${pregnant} != 'yes',1
+clinic,BOTH,haiku,r21,guardian,relevant,wrong question,${age} < 18,${weeks} < 18,1
+clinic,BOTH,haiku,r21,wait,constraint,and/or,. >= 0 and . <= 600,. >= 0 or . <= 600,1
+clinic,BOTH,haiku,r21,age,constraint,comparison,. >= 0 and . <= 110,. > 0 and . <= 110,1
+clinic,BOTH,haiku,r21,wait,relevant,comparison,${visit} != 'emergency',${visit} = 'emergency',1
+clinic,BOTH,haiku,r21,weeks,relevant,answer,${pregnant} = 'yes',${pregnant} = 'no',1
+clinic,BOTH,haiku,r21,weeks,constraint,and/or,. >= 1 and . <= 42,. >= 1 or . <= 42,1
+clinic,BOTH,haiku,r21,pregnant,relevant,number,${sex} = 'female' and ${age} >= 12 and ${age} <= 49,${sex} = 'female' and ${age} >= 11 and ${age} <= 49,1
+farm,BOTH,sonnet,r22,bags,relevant,wrong question,${main_crop} = 'maize' or ${second_crop} = 'maize',${second_crop} = 'maize' or ${second_crop} = 'maize',1
+farm,BOTH,sonnet,r22,age,constraint,number,. >= 18 and . <= 99,. >= 18 and . <= 100,1
+farm,BOTH,sonnet,r22,fert_bags,constraint,comparison,. >= 1 and . <= 50,. > 1 and . <= 50,1
+farm,BOTH,sonnet,r22,second_crop,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+farm,BOTH,sonnet,r22,rent_months,constraint,comparison,. >= 1 and . <= 60,. > 1 and . <= 60,1
+farm,BOTH,sonnet,r22,fert_bags,relevant,comparison,${fertiliser} = 'yes',${fertiliser} != 'yes',1
+farm,BOTH,sonnet,r22,fertiliser,relevant,wrong question,${main_crop} != 'none',${second_crop} != 'none',1
+farm,BOTH,sonnet,r22,sold,relevant,comparison,${main_crop} != 'none',${main_crop} = 'none',1
+clinic,FORM,haiku,r23,malaria_test,relevant,comparison,${fever} = 'yes' or ${pregnant} = 'yes',${fever} = 'yes' or ${pregnant} != 'yes',1
+clinic,FORM,haiku,r23,guardian,relevant,wrong question,${age} < 18,${weeks} < 18,0
+clinic,FORM,haiku,r23,wait,constraint,and/or,. >= 0 and . <= 600,. >= 0 or . <= 600,0
+clinic,FORM,haiku,r23,age,constraint,comparison,. >= 0 and . <= 110,. > 0 and . <= 110,0
+clinic,FORM,haiku,r23,wait,relevant,comparison,${visit} != 'emergency',${visit} = 'emergency',0
+clinic,FORM,haiku,r23,weeks,relevant,answer,${pregnant} = 'yes',${pregnant} = 'no',0
+clinic,FORM,haiku,r23,weeks,constraint,and/or,. >= 1 and . <= 42,. >= 1 or . <= 42,0
+clinic,FORM,haiku,r23,pregnant,relevant,number,${sex} = 'female' and ${age} >= 12 and ${age} <= 49,${sex} = 'female' and ${age} >= 11 and ${age} <= 49,0
+loan,BOTH,haiku,r24,rate,relevant,and/or,${source} = 'bank' or ${source} = 'cooperative',${source} = 'bank' and ${source} = 'cooperative',1
+loan,BOTH,haiku,r24,status,relevant,comparison,${source} != 'none',${source} = 'none',1
+loan,BOTH,haiku,r24,collateral,relevant,comparison,${source} = 'bank',${source} != 'bank',1
+loan,BOTH,haiku,r24,missed,constraint,comparison,. >= 0 and . <= 60,. >= 0 and . < 60,1
+loan,BOTH,haiku,r24,members,constraint,number,. >= 1 and . <= 30,. >= 2 and . <= 30,1
+loan,BOTH,haiku,r24,contacted,relevant,wrong question,${missed} >= 3,${months_left} >= 3,1
+loan,BOTH,haiku,r24,refused,relevant,comparison,${source} = 'none',${source} != 'none',1
+loan,BOTH,haiku,r24,missed,relevant,and/or,${status} = 'repaying' or ${status} = 'defaulted',${status} = 'repaying' and ${status} = 'defaulted',1

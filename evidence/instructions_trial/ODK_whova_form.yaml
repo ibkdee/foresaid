@@ -1,0 +1,555 @@
+title: 'ODK_whova_form: what the instructions say'
+kind: xlsform
+requirements:
+- id: Id10108
+  text: (Id10108) How many hours before death did the baby stop crying?
+  source: 'On-screen instruction: Less than 60 minutes = 0 hours. Enter "99" for "don''t know." Enter "88" for "refuse.'
+  cases:
+  - question: Id10108
+    answer: 0
+    expect: accepted
+- id: Id10120_1
+  text: (Id10120_1) Days
+  source: 'On-screen instruction: Less than 24 hours = 0 days.'
+  cases:
+  - question: Id10120_1
+    answer: 0
+    expect: accepted
+- id: Id10148_b
+  text: '(Id10148_b) [Enter how long the fever lasted in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10148_b
+    answer: 0
+    expect: accepted
+  - question: Id10148_b
+    answer: 30
+    expect: accepted
+- id: Id10148_c
+  text: '(Id10148_c) [Enter how long the fever lasted in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10148_c
+    answer: 1
+    expect: accepted
+  - question: Id10148_c
+    answer: 60
+    expect: accepted
+- id: Id10154_a
+  text: '(Id10154_a) [Enter how long (s)he had a cough in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10154_a
+    answer: 0
+    expect: accepted
+  - question: Id10154_a
+    answer: 30
+    expect: accepted
+- id: Id10154_b
+  text: '(Id10154_b) [Enter how long (s)he had a cough in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10154_b
+    answer: 1
+    expect: accepted
+  - question: Id10154_b
+    answer: 60
+    expect: accepted
+- id: Id10161_1
+  text: '(Id10161_1) [Enter how long the difficult breathing lasted in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10161_1
+    answer: 0
+    expect: accepted
+  - question: Id10161_1
+    answer: 30
+    expect: accepted
+- id: Id10162
+  text: '(Id10162) [Enter how long the difficult breathing lasted in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10162
+    answer: 1
+    expect: accepted
+  - question: Id10162
+    answer: 60
+    expect: accepted
+- id: Id10167_b
+  text: '(Id10167_b) [Enter how long the fast breathing lasted in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10167_b
+    answer: 0
+    expect: accepted
+  - question: Id10167_b
+    answer: 30
+    expect: accepted
+- id: Id10167_c
+  text: '(Id10167_c) [Enter how long the fast breathing lasted in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10167_c
+    answer: 1
+    expect: accepted
+  - question: Id10167_c
+    answer: 60
+    expect: accepted
+- id: Id10169_b
+  text: '(Id10169_b) [Enter how long (s)he had breathlessness in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10169_b
+    answer: 0
+    expect: accepted
+  - question: Id10169_b
+    answer: 30
+    expect: accepted
+- id: Id10169_c
+  text: '(Id10169_c) [Enter how long (s)he had breathlessness in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10169_c
+    answer: 1
+    expect: accepted
+  - question: Id10169_c
+    answer: 60
+    expect: accepted
+- id: Id10176
+  text: (Id10176) How many days before death did (s)he have chest pain?
+  source: 'On-screen instruction: Less than 1 day or 24 hours = 0 days; 1 week = 7 days. For don''t know, enter
+    "99." For refused, enter "88."'
+  cases:
+  - question: Id10176
+    answer: 0
+    expect: accepted
+- id: Id10178
+  text: '(Id10178) [Enter how long the chest pain lasted in minutes]:'
+  source: 'On-screen instruction: Enter 0-59 minutes.'
+  cases:
+  - question: Id10178
+    answer: 0
+    expect: accepted
+  - question: Id10178
+    answer: 59
+    expect: accepted
+- id: Id10179
+  text: '(Id10179) [Enter how long the chest pain lasted in hours]:'
+  source: 'On-screen instruction: Enter 1-23 hours.'
+  cases:
+  - question: Id10179
+    answer: 1
+    expect: accepted
+  - question: Id10179
+    answer: 23
+    expect: accepted
+- id: Id10182_a
+  text: '(Id10182_a) [Enter how long (s)he had frequent loose or liquid stools in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10182_a
+    answer: 0
+    expect: accepted
+  - question: Id10182_a
+    answer: 30
+    expect: accepted
+- id: Id10182_b
+  text: '(Id10182_b) [Enter how long (s)he had frequent loose or liquid stools in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10182_b
+    answer: 1
+    expect: accepted
+  - question: Id10182_b
+    answer: 60
+    expect: accepted
+- id: Id10184_b
+  text: '(Id10184_b) [Enter how long before death the frequent loose or liquid stools started in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10184_b
+    answer: 0
+    expect: accepted
+  - question: Id10184_b
+    answer: 30
+    expect: accepted
+- id: Id10184_c
+  text: '(Id10184_c) [Enter how long before death the frequent loose or liquid stools started in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10184_c
+    answer: 1
+    expect: accepted
+  - question: Id10184_c
+    answer: 60
+    expect: accepted
+- id: Id10190_a
+  text: '(Id10190_a) [Enter how long before death(s)he vomited in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10190_a
+    answer: 0
+    expect: accepted
+  - question: Id10190_a
+    answer: 30
+    expect: accepted
+- id: Id10190_b
+  text: '(Id10190_b) [Enter how long before death(s)he vomited in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10190_b
+    answer: 1
+    expect: accepted
+  - question: Id10190_b
+    answer: 60
+    expect: accepted
+- id: Id10196
+  text: '(Id10196) [Enter how long (s)he had  belly (abdominal) pain in hours]:'
+  source: 'On-screen instruction: Enter 1-23 hours.'
+  cases:
+  - question: Id10196
+    answer: 1
+    expect: accepted
+  - question: Id10196
+    answer: 23
+    expect: accepted
+- id: Id10197_a
+  text: '(Id10197_a) [Enter how long (s)he had  belly (abdominal) pain in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. 1 week = 7 days.'
+  cases:
+  - question: Id10197_a
+    answer: 0
+    expect: accepted
+  - question: Id10197_a
+    answer: 30
+    expect: accepted
+- id: Id10198
+  text: '(Id10198) [Enter how long (s)he had  belly (abdominal) pain in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10198
+    answer: 1
+    expect: accepted
+  - question: Id10198
+    answer: 60
+    expect: accepted
+- id: Id10201_a
+  text: '(Id10201_a) [Enter how long before death (s)he had a more than usually protruding belly (abdomen) in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10201_a
+    answer: 0
+    expect: accepted
+  - question: Id10201_a
+    answer: 30
+    expect: accepted
+- id: Id10202
+  text: '(Id10202) [Enter how long before death (s)he had a more than usually protruding belly (abdomen) in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10202
+    answer: 1
+    expect: accepted
+  - question: Id10202
+    answer: 60
+    expect: accepted
+- id: Id10205_a
+  text: '(Id10205_a) [Enter how long (s)he had a mass in the belly (abdomen) in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10205_a
+    answer: 0
+    expect: accepted
+  - question: Id10205_a
+    answer: 30
+    expect: accepted
+- id: Id10206
+  text: '(Id10206) [Enter how long (s)he had a mass in the belly (abdomen) in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10206
+    answer: 1
+    expect: accepted
+  - question: Id10206
+    answer: 60
+    expect: accepted
+- id: Id10209_a
+  text: '(Id10209_a) [Enter how long before death did (s)he have stiff neck in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10209_a
+    answer: 0
+    expect: accepted
+  - question: Id10209_a
+    answer: 30
+    expect: accepted
+- id: Id10209_b
+  text: '(Id10209_b) [Enter how long before death did (s)he have stiff neck in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10209_b
+    answer: 1
+    expect: accepted
+  - question: Id10209_b
+    answer: 60
+    expect: accepted
+- id: Id10211_a
+  text: '(Id10211_a) [Enter how long before death (s)he had a painful neck in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10211_a
+    answer: 0
+    expect: accepted
+  - question: Id10211_a
+    answer: 30
+    expect: accepted
+- id: Id10211_b
+  text: '(Id10211_b) [Enter how long before death (s)he had a painful neck in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10211_b
+    answer: 1
+    expect: accepted
+  - question: Id10211_b
+    answer: 60
+    expect: accepted
+- id: Id10213_a
+  text: '(Id10213_a) [Enter how long (s)he had mental confusion in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10213_a
+    answer: 0
+    expect: accepted
+  - question: Id10213_a
+    answer: 30
+    expect: accepted
+- id: Id10213_b
+  text: '(Id10213_b) [Enter how long (s)he had mental confusion in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10213_b
+    answer: 1
+    expect: accepted
+  - question: Id10213_b
+    answer: 60
+    expect: accepted
+- id: Id10216_a
+  text: (Id10216_a) [Enter how long before death unconsciousness started in hours]?
+  source: 'On-screen instruction: The question needs input in hours but the respondent may not know exactly and
+    so it may be easier to ask ''how long'' and then convert the duration in hours. (Less than 1 hour = "0").'
+  cases:
+  - question: Id10216_a
+    answer: 0
+    expect: accepted
+- id: Id10221
+  text: (Id10221) For how many minutes did the convulsions last?
+  source: 'On-screen instruction: The answer could be given in another unit, but for data entry use minutes. Less
+    than 1 minute=0; 1 hour=60 minutes.  Enter "99" for "don''t know." Enter "88" for "refuse."'
+  cases:
+  - question: Id10221
+    answer: 0
+    expect: accepted
+- id: Id10232_a
+  text: '(Id10232_a) [Enter how long the ulcer on the foot oozed pus in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10232_a
+    answer: 0
+    expect: accepted
+  - question: Id10232_a
+    answer: 30
+    expect: accepted
+- id: Id10232_b
+  text: '(Id10232_b) [Enter how long the ulcer on the foot oozed pus in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10232_b
+    answer: 1
+    expect: accepted
+  - question: Id10232_b
+    answer: 60
+    expect: accepted
+- id: Id10234
+  text: (Id10234) For how many days did (s)he have the skin rash?
+  source: 'On-screen instruction: The answer could be given in another unit, but for data entry use days. Less than
+    1 day or 24 hours = 0 days; 1 week=7 days; 1 month=30 days. Enter "99" for "don''t know." Enter "88" for "refuse."'
+  cases:
+  - question: Id10234
+    answer: 0
+    expect: accepted
+- id: Id10248_a
+  text: '(Id10248_a) [Enter how long (s)he had puffiness of the face in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10248_a
+    answer: 0
+    expect: accepted
+  - question: Id10248_a
+    answer: 30
+    expect: accepted
+- id: Id10248_b
+  text: '(Id10248_b) [Enter how long (s)he had puffiness of the face in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10248_b
+    answer: 1
+    expect: accepted
+  - question: Id10248_b
+    answer: 60
+    expect: accepted
+- id: Id10250_a
+  text: '(Id10250_a) [Enter how long the swelling lasted in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10250_a
+    answer: 0
+    expect: accepted
+  - question: Id10250_a
+    answer: 30
+    expect: accepted
+- id: Id10250_b
+  text: '(Id10250_b) [Enter how long the swelling lasted in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10250_b
+    answer: 1
+    expect: accepted
+  - question: Id10250_b
+    answer: 60
+    expect: accepted
+- id: Id10262_a
+  text: '(Id10262_a) [Enter how long before death (s)he had difficulty swallowing in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10262_a
+    answer: 0
+    expect: accepted
+  - question: Id10262_a
+    answer: 30
+    expect: accepted
+- id: Id10262_b
+  text: '(Id10262_b) [Enter how long before death (s)he had difficulty swallowing in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10262_b
+    answer: 1
+    expect: accepted
+  - question: Id10262_b
+    answer: 60
+    expect: accepted
+- id: Id10266_a
+  text: '(Id10266_a) [Enter how long (s)he had the yellow discoloration in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10266_a
+    answer: 0
+    expect: accepted
+  - question: Id10266_a
+    answer: 30
+    expect: accepted
+- id: Id10266_b
+  text: '(Id10266_b) [Enter how long (s)he had the yellow discoloration in months]:'
+  source: 'On-screen instruction: Enter 1-60 months.'
+  cases:
+  - question: Id10266_b
+    answer: 1
+    expect: accepted
+  - question: Id10266_b
+    answer: 60
+    expect: accepted
+- id: Id10274_b
+  text: '(Id10274_b) [Enter how long after birth  the baby stopped suckling in days]:'
+  source: 'On-screen instruction: Enter 0-30 days. Less than 1 day or 24 hours = 0 days; 1 week = 7 days.'
+  cases:
+  - question: Id10274_b
+    answer: 0
+    expect: accepted
+  - question: Id10274_b
+    answer: 30
+    expect: accepted
+- id: Id10274_c
+  text: '(Id10274_c) [Enter how long after birth  the baby stopped suckling in months]:'
+  source: 'On-screen instruction: Enter 1-11 months.'
+  cases:
+  - question: Id10274_c
+    answer: 1
+    expect: accepted
+  - question: Id10274_c
+    answer: 11
+    expect: accepted
+- id: Id10303
+  text: (Id10303) For how many weeks had her period been overdue?
+  source: 'On-screen instruction: The answer could be given in another unit, but for data entry use weeks. Less
+    than 1 week=0. 7 days=1 week. Enter "99" for "don''t know." Enter "88" for "refuse."'
+  cases:
+  - question: Id10303
+    answer: 0
+    expect: accepted
+- id: Id10332
+  text: (Id10332) For how many hours was she in labour?
+  source: 'On-screen instruction: The answer could be given in another unit, but for data entry use hours. Less
+    than 60 minutes = 0 hours. 1 day=24 hours. Enter "99" for "don''t know." Enter "88" for "refuse."'
+  cases:
+  - question: Id10332
+    answer: 0
+    expect: accepted
+- id: Id10352_a
+  text: '(Id10352_a) [Enter how old the child was  when the fatal illness started in months]:'
+  source: 'On-screen instruction: Enter 1-11 months.'
+  cases:
+  - question: Id10352_a
+    answer: 1
+    expect: accepted
+  - question: Id10352_a
+    answer: 11
+    expect: accepted
+- id: Id10358
+  text: (Id10358) How many months after the delivery did the mother die?
+  source: 'On-screen instruction: Enter 2-12 months.'
+  cases:
+  - question: Id10358
+    answer: 2
+    expect: accepted
+  - question: Id10358
+    answer: 12
+    expect: accepted
+- id: Id10359
+  text: (Id10359) How many days after the delivery did the mother die?
+  source: 'On-screen instruction: Enter 0-6 days. Less than 1 day or 24 hours = 0 days.'
+  cases:
+  - question: Id10359
+    answer: 0
+    expect: accepted
+  - question: Id10359
+    answer: 6
+    expect: accepted
+- id: Id10359_a
+  text: (Id10359_a) How many weeks after the delivery did the mother die?
+  source: 'On-screen instruction: Enter 1-7 weeks.'
+  cases:
+  - question: Id10359_a
+    answer: 1
+    expect: accepted
+  - question: Id10359_a
+    answer: 7
+    expect: accepted
+- id: Id10379
+  text: '(Id10379) [Enter how long before labour did you/the mother last feel the baby move in days]:'
+  source: 'On-screen instruction: Enter 1-60 days. 1 week = 7 days.'
+  cases:
+  - question: Id10379
+    answer: 1
+    expect: accepted
+  - question: Id10379
+    answer: 60
+    expect: accepted
+- id: Id10380
+  text: '(Id10380) [Enter how long before labour did you/the mother last feel the baby move in hours]:'
+  source: 'On-screen instruction: Enter 0-23 hours.'
+  cases:
+  - question: Id10380
+    answer: 0
+    expect: accepted
+  - question: Id10380
+    answer: 23
+    expect: accepted

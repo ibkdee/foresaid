@@ -1,0 +1,60 @@
+[
+{"given": {}, "question": "age", "answer": 4, "expect": "refused"},
+{"given": {}, "question": "age", "answer": 5, "expect": "accepted"},
+{"given": {}, "question": "age", "answer": 17, "expect": "accepted"},
+{"given": {}, "question": "age", "answer": 18, "expect": "refused"},
+
+{"given": {"age": 8, "level": "primary"}, "question": "primary_class", "expect": "visible"},
+{"given": {"age": 14, "level": "secondary"}, "question": "primary_class", "expect": "hidden"},
+{"given": {"age": 8, "level": "not_enrolled"}, "question": "primary_class", "expect": "hidden"},
+
+{"given": {"age": 8, "level": "primary"}, "question": "primary_class", "answer": 0, "expect": "refused"},
+{"given": {"age": 8, "level": "primary"}, "question": "primary_class", "answer": 1, "expect": "accepted"},
+{"given": {"age": 11, "level": "primary"}, "question": "primary_class", "answer": 6, "expect": "accepted"},
+{"given": {"age": 11, "level": "primary"}, "question": "primary_class", "answer": 7, "expect": "refused"},
+
+{"given": {"age": 14, "level": "secondary"}, "question": "secondary_class", "expect": "visible"},
+{"given": {"age": 8, "level": "primary"}, "question": "secondary_class", "expect": "hidden"},
+{"given": {"age": 14, "level": "not_enrolled"}, "question": "secondary_class", "expect": "hidden"},
+
+{"given": {"age": 14, "level": "secondary"}, "question": "secondary_class", "answer": 0, "expect": "refused"},
+{"given": {"age": 12, "level": "secondary"}, "question": "secondary_class", "answer": 1, "expect": "accepted"},
+{"given": {"age": 17, "level": "secondary"}, "question": "secondary_class", "answer": 6, "expect": "accepted"},
+{"given": {"age": 17, "level": "secondary"}, "question": "secondary_class", "answer": 7, "expect": "refused"},
+
+{"given": {"age": 8, "level": "primary"}, "question": "travel", "expect": "visible"},
+{"given": {"age": 14, "level": "secondary"}, "question": "travel", "expect": "visible"},
+{"given": {"age": 8, "level": "not_enrolled"}, "question": "travel", "expect": "hidden"},
+
+{"given": {"age": 14, "level": "secondary", "travel": "bus"}, "question": "bus_fare", "expect": "visible"},
+{"given": {"age": 14, "level": "secondary", "travel": "walk"}, "question": "bus_fare", "expect": "hidden"},
+{"given": {"age": 8, "level": "primary", "travel": "bicycle"}, "question": "bus_fare", "expect": "hidden"},
+
+{"given": {"age": 14, "level": "secondary", "travel": "bus"}, "question": "bus_fare", "answer": 49, "expect": "refused"},
+{"given": {"age": 14, "level": "secondary", "travel": "bus"}, "question": "bus_fare", "answer": 50, "expect": "accepted"},
+{"given": {"age": 14, "level": "secondary", "travel": "bus"}, "question": "bus_fare", "answer": 5000, "expect": "accepted"},
+{"given": {"age": 14, "level": "secondary", "travel": "bus"}, "question": "bus_fare", "answer": 5001, "expect": "refused"},
+
+{"given": {"age": 14, "level": "secondary"}, "question": "absent", "expect": "visible"},
+{"given": {"age": 8, "level": "not_enrolled"}, "question": "absent", "expect": "hidden"},
+
+{"given": {"age": 8, "level": "primary"}, "question": "absent", "answer": -1, "expect": "refused"},
+{"given": {"age": 8, "level": "primary"}, "question": "absent", "answer": 0, "expect": "accepted"},
+{"given": {"age": 8, "level": "primary"}, "question": "absent", "answer": 10, "expect": "accepted"},
+{"given": {"age": 8, "level": "primary"}, "question": "absent", "answer": 11, "expect": "refused"},
+
+{"given": {"age": 8, "level": "primary", "absent": 1}, "question": "ill", "expect": "visible"},
+{"given": {"age": 8, "level": "primary", "absent": 0}, "question": "ill", "expect": "hidden"},
+
+{"given": {"age": 9, "level": "primary"}, "question": "works", "expect": "hidden"},
+{"given": {"age": 10, "level": "primary"}, "question": "works", "expect": "visible"},
+{"given": {"age": 17, "level": "not_enrolled"}, "question": "works", "expect": "visible"},
+
+{"given": {"age": 14, "level": "secondary", "works": "yes"}, "question": "work_hours", "expect": "visible"},
+{"given": {"age": 14, "level": "secondary", "works": "no"}, "question": "work_hours", "expect": "hidden"},
+
+{"given": {"age": 14, "level": "secondary", "works": "yes"}, "question": "work_hours", "answer": 0, "expect": "refused"},
+{"given": {"age": 14, "level": "secondary", "works": "yes"}, "question": "work_hours", "answer": 1, "expect": "accepted"},
+{"given": {"age": 14, "level": "secondary", "works": "yes"}, "question": "work_hours", "answer": 84, "expect": "accepted"},
+{"given": {"age": 14, "level": "secondary", "works": "yes"}, "question": "work_hours", "answer": 85, "expect": "refused"}
+]

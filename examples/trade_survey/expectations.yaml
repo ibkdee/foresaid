@@ -1,0 +1,11 @@
+title: Trade module, firm survey (synthetic example)
+kind: xlsform
+requirements:
+  - id: R1
+    text: Firms that import are asked the value of their imports. Other firms are not.
+    source: Survey design note, trade module, paragraph 2
+    cases:
+      - {given: {imports: "yes", exports: "no"},  question: import_value, expect: visible}
+      - {given: {imports: "no",  exports: "yes"}, question: import_value, expect: hidden}
+      - {given: {imports: "yes", exports: "yes"}, question: import_value, expect: visible}
+      - {given: {imports: "no",  exports: "no"},  question: import_value, expect: hidden}

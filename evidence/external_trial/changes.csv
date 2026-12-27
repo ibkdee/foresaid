@@ -1,0 +1,40 @@
+id,form,requirement,question,column,new_logic,type
+P01_1,PMA_ShortForm,P01,ever_birth,relevant,${sex} = 'm',changed meaning
+P01_2,PMA_ShortForm,P01,ever_birth,relevant,true(),changed meaning
+P01_3,PMA_ShortForm,P01,ever_birth,relevant,(${sex} != 'm'),same meaning
+P02_1,PMA_XformTest1,P02,SDP_3,constraint,. > 0,changed meaning
+P02_2,PMA_XformTest1,P02,SDP_3,constraint,(. >= 0) or (. = '-77'),changed meaning
+P02_3,PMA_XformTest1,P02,SDP_3,constraint,((. > 0) or (. = '-77')),same meaning
+P03_1,PMA_XformTest1,P03,SDP_check,constraint,true(),changed meaning
+P03_2,PMA_XformTest1,P03,SDP_check,constraint,(. = 'no'),changed meaning
+P03_3,PMA_XformTest1,P03,SDP_check,constraint,(. = 'yes'),same meaning
+S01_1,ODK_socio-economic-survey-v20240515,S01,healthFacility,constraint,count-selected(.)<3,changed meaning
+S01_2,ODK_socio-economic-survey-v20240515,S01,healthFacility,constraint,count-selected(.)<=4,changed meaning
+S01_3,ODK_socio-economic-survey-v20240515,S01,healthFacility,constraint,(count-selected(.)<=3),same meaning
+S02_1,ODK_socio-economic-survey-v20240515,S02,reasonForNoHealthVisit,constraint,count-selected(.)<3,changed meaning
+S02_2,ODK_socio-economic-survey-v20240515,S02,reasonForNoHealthVisit,constraint,count-selected(.)<=4,changed meaning
+S02_3,ODK_socio-economic-survey-v20240515,S02,reasonForNoHealthVisit,constraint,(count-selected(.)<=3),same meaning
+S03_1,ODK_socio-economic-survey-v20240515,S03,diseases,constraint,count-selected(.)<3,changed meaning
+S03_2,ODK_socio-economic-survey-v20240515,S03,diseases,constraint,count-selected(.)<=4,changed meaning
+S03_3,ODK_socio-economic-survey-v20240515,S03,diseases,constraint,(count-selected(.)<=3),same meaning
+S04_1,ODK_socio-economic-survey-v20240515,S04,internetType,relevant,${internetHH} != 1,changed meaning
+S04_2,ODK_socio-economic-survey-v20240515,S04,internetType,relevant,true(),changed meaning
+S04_3,ODK_socio-economic-survey-v20240515,S04,internetType,relevant,(${internetHH} = 1),same meaning
+S05_1,ODK_socio-economic-survey-v20240515,S05,healthFacility,relevant,${healthVisit} != 1,changed meaning
+S05_2,ODK_socio-economic-survey-v20240515,S05,healthFacility,relevant,true(),changed meaning
+S05_3,ODK_socio-economic-survey-v20240515,S05,healthFacility,relevant,(${healthVisit} = 1),same meaning
+S06_1,ODK_socio-economic-survey-v20240515,S06,reasonForNoHealthVisit,relevant,${healthVisit} != 2,changed meaning
+S06_2,ODK_socio-economic-survey-v20240515,S06,reasonForNoHealthVisit,relevant,true(),changed meaning
+S06_3,ODK_socio-economic-survey-v20240515,S06,reasonForNoHealthVisit,relevant,(${healthVisit} = 2),same meaning
+W01_1,ODK_whova_form,W01,consented,relevant,"selected(${Id10013}, 'no')",changed meaning
+W01_2,ODK_whova_form,W01,consented,relevant,true(),changed meaning
+W01_3,ODK_whova_form,W01,consented,relevant,"(selected(${Id10013}, 'yes'))",same meaning
+W02_1,ODK_whova_form,W02,age_neonate_days,constraint,.>=1 and .<=27,changed meaning
+W02_2,ODK_whova_form,W02,age_neonate_days,constraint,.>=0 and .<=28,changed meaning
+W02_3,ODK_whova_form,W02,age_neonate_days,constraint,(.>=0 and .<=27),same meaning
+W03_1,ODK_whova_form,W03,age_adult,constraint,.>=13 and .<=119,changed meaning
+W03_2,ODK_whova_form,W03,age_adult,constraint,.>=12 and .<=120,changed meaning
+W03_3,ODK_whova_form,W03,age_adult,constraint,(.>=12 and .<=119),same meaning
+W04_1,ODK_whova_form,W04,age_child_months,constraint,.>=2 and .<=59,changed meaning
+W04_2,ODK_whova_form,W04,age_child_months,constraint,.>=1 and .<=60,changed meaning
+W04_3,ODK_whova_form,W04,age_child_months,constraint,(.>=1 and .<=59),same meaning
