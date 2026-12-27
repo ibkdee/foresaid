@@ -36,10 +36,14 @@ def test_correct_form_passes_only_with_approval(signed):
     assert core.run(SPEC, TRADE / "correct.xlsx")["verdict"] == "UNRESOLVED"
 
 
-def test_receipt_goes_stale_when_the_form_changes(signed):
-    receipt = json.loads(json.dumps(core.run(SPEC, TRADE / "correct.xlsx", *signed)))
-    assert core.receipt_status(receipt, SPEC, TRADE / "correct.xlsx") == "CURRENT"
-    assert core.receipt_status(receipt, SPEC, TRADE / "faulty.xlsx").startswith("STALE")
+def test_receipt_goes_stale_when_the_form_changes(signed, tmp_path):
+    key = tmp_path / "runner.pem"
+    runners = {"ci": {"public_key": core.new_key(key)}}
+    receipt = json.loads(json.dumps(core.run(SPEC, TRADE / "correct.xlsx", *signed,
+                                              receipt_key=key, runner="ci")))
+    trust = dict(reviewers=signed[1], runners=runners)
+    assert core.receipt_status(receipt, SPEC, TRADE / "correct.xlsx", **trust) == "CURRENT"
+    assert core.receipt_status(receipt, SPEC, TRADE / "faulty.xlsx", **trust).startswith("STALE")
 
 
 def test_approval_is_refused_when_it_should_be(signed, tmp_path):

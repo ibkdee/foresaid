@@ -27,6 +27,10 @@ def main(argv=None) -> int:
     r.add_argument("--approval"); r.add_argument("--reviewers"); r.add_argument("--out")
     c = sub.add_parser("check", help="is this receipt still about these files?")
     c.add_argument("receipt"); c.add_argument("expectations"); c.add_argument("target")
+    r.add_argument("--receipt-key"); r.add_argument("--runner")
+    c.add_argument("--reviewers"); c.add_argument("--runners")
+    for cmd in (r, c):
+        cmd.add_argument("--dependency", action="append", default=[], help="additional input file (repeatable)")
     args = p.parse_args(argv)
 
     if args.command == "key":
@@ -38,12 +42,14 @@ def main(argv=None) -> int:
         print("approved", args.expectations)
         return 0
     if args.command == "check":
-        status = core.receipt_status(_read(args.receipt, json.loads), args.expectations, args.target)
+        status = core.receipt_status(_read(args.receipt, json.loads), args.expectations, args.target, reviewers=_read(args.reviewers, yaml.safe_load),
+                                     runners=_read(args.runners, yaml.safe_load), dependencies=args.dependency)
         print(status)
         return 0 if status == "CURRENT" else 1
 
     receipt = core.run(args.expectations, args.target, _read(args.approval, json.loads),
-                       _read(args.reviewers, yaml.safe_load))
+                       _read(args.reviewers, yaml.safe_load), dependencies=args.dependency,
+                       receipt_key=args.receipt_key, runner=args.runner)
     if args.out:
         Path(args.out).write_text(json.dumps(receipt, indent=2) + "\n")
     print(f"{receipt['verdict']}  {receipt['target']}  (expectations: {receipt['approval']})")

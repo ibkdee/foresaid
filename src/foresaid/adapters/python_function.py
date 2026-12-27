@@ -6,10 +6,20 @@ import platform
 
 def run(target, requirements):
     path, _, name = str(target).partition("::")
-    spec = importlib.util.spec_from_file_location("foresaid_target", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    function = getattr(module, name)
+    try:
+        if not name:
+            raise ValueError("missing function selector")
+        spec = importlib.util.spec_from_file_location("foresaid_target", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        function = getattr(module, name)
+        if not callable(function):
+            raise TypeError("target is not callable")
+    except Exception as error:
+        return [{"requirement": r["id"], "case": i, "given": c.get("given", {}),
+                 "expected": c["expect"], "observed": None, "outcome": "unsupported",
+                 "reason": type(error).__name__}
+                for r in requirements for i, c in enumerate(r["cases"], 1)], f"Python {platform.python_version()}"
     rows = []
     for r in requirements:
         for i, case in enumerate(r["cases"], 1):
