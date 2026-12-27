@@ -10,18 +10,18 @@ python evidence/external_trial/fetch.py
 
 `python evidence/who_releases/trial.py`
 
-The 2022 WHO Verbal Autopsy form asks whether a woman had sharp abdominal pain in the first three months of pregnancy, and whether she fainted with it. The form's own guidance links both to ectopic pregnancy. The script checks every route through the maternal questions in each release.
+The 2022 WHO Verbal Autopsy form asks whether a woman had sharp abdominal pain in the first three months of pregnancy, and whether she fainted with it. The form's own guidance links both to ectopic pregnancy. The script enumerates reachable valid-choice routes through the selected maternal questions for a fixed 30-year-old female profile without injury. It counts visibility of the final question once, rather than multiplying by its answers.
 
-| Release | Validator | Skip rules changed for these questions | Women pregnant at death are asked about the pain | Women who had the pain are asked about fainting |
+| Release | Validator | Skip rules changed for these questions | Pregnant without labour: pain visible / routes | Pain reported: fainting visible / routes |
 |---|---|---|---|---|
-| April 2022 | accepts | first release | never | always |
-| August 2023 | accepts | none | never | always |
-| September 2026 | accepts | one | never | never |
-| November 2026 | accepts | two | always | always |
+| April 2022 | accepts | first release | 0/2 | 180/180 |
+| August 2023 | accepts | none | 0/2 | 180/180 |
+| September 2026 | accepts | one | 0/2 | 0/180 |
+| November 2026 | accepts | two | 8/8 | 62/62 |
 
-Dr Vivek Gupta of the All India Institute of Medical Sciences found the September fault by comparing that release with the one before it, and reported it to the maintainers (github.com/SwissTPH/WHO-VA/issues/94). They corrected both rules in November. Comparing releases could not show the older gap, because the logic had not changed. The written guidance did.
+Dr Vivek Gupta of the All India Institute of Medical Sciences found the September fault by comparing that release with the one before it, and reported it to the maintainers (github.com/SwissTPH/WHO-VA/issues/94). They corrected both rules in November. A change-only comparison of the earlier releases would not flag the unchanged pain rule. The written guidance provides a basis for testing it.
 
-This check was made after the correction, by someone who knew about the September fault. It shows what written expectations can catch. It does not show that they would have been written in time.
+This check was made after the correction, by someone who knew about the September fault. It shows what written expectations can catch. It does not show that they would have been written in time, establish clinical correctness, or identify AI as the cause. Run the separate restricted Boolean evaluator with `python evidence/who_releases/independent_logic.py` after the main trial. The earlier enumeration and results are preserved in [legacy](who_releases/legacy/README.md); correcting invalid answer branches changes the counts but not the binary conclusions.
 
 ## 1. Instructions against logic
 
@@ -51,7 +51,7 @@ A seeded program makes one edit at a time: a comparison, a number, an answer, an
 
 `python evidence/ai_pilot/score.py evidence/ai_pilot/outputs`
 
-Two Claude models, Sonnet and Haiku, wrote tests for four invented survey forms carrying 32 randomly planted faults. Each fault was tried by both models. The rules in `PROTOCOL.md` were fixed before the first run.
+24 archived test-generation outputs attributed to Claude Sonnet and Haiku cover four constructed survey forms carrying 32 planted faults. Each fault was tried by both attributed models. Scoring is repeatable; exact model/session attribution and timing of the protocol are not independently authenticated.
 
 | Given to the model | Faults caught, of 64 | Tests that fail on the correct form |
 |---|---|---|
@@ -59,7 +59,7 @@ Two Claude models, Sonnet and Haiku, wrote tests for four invented survey forms 
 | The faulty form and a clear brief | 64 | 0 of 325 |
 | The brief alone | 64 | 0 of 332 |
 
-Seeing the faulty form did no harm once a clear brief was supplied. The forms and their briefs were written together and the briefs were complete, so this is a best case. Four forms, one company's models and one run each support a description, and no wider claim.
+In this pilot, both brief-supplied conditions caught the same faults. The forms and their briefs were written together and the briefs were complete, so this is a best case. Four forms, one company's models and one run each support a description, and no wider claim.
 
 ## 4. Chosen edits
 
@@ -74,4 +74,4 @@ The expectations come from each form's own wording, error messages and published
 
 ## 5. Other people's material
 
-See [external_transfer](external_transfer/README.md). Foresaid and ordinary Python assertions gave the same verdict in all 356 comparisons on eight QuixBugs programs, and the published tests alone found all eight bugs. Five CDC malaria survey forms compiled. Nine checks were possible in one of them, and all nine passed.
+See [external_transfer](external_transfer/README.md). Foresaid and ordinary Python assertions gave the same verdict in all 356 comparisons on eight QuixBugs programs, and the published tests alone found all eight bugs. Five CDC malaria survey forms compiled. Nine checks were possible in one of them and all nine passed; four forms had no supported checks. Two published QuixBugs test executions on corrected programs timed out.

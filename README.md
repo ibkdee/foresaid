@@ -2,7 +2,7 @@
 
 Written, approved expectations for testing AI-assisted research software.
 
-When the same AI assistant writes the code and its tests, the tests can learn the code's mistakes and then pass. Foresaid tests against written intent. A person writes down what the software should do, a named reviewer signs it, and only then is the software run against it. The result is a signed receipt that names the exact files tested and stops being current when any of them changes.
+When the same AI assistant writes the code and its tests, the tests can learn the code's mistakes and then pass. Foresaid tests against written intent. A person writes down what the software should do, a named reviewer signs it, and only then is the software run against it. A trusted runner can sign a receipt identifying the target and declared inputs; changes to those inputs make it stale.
 
 It works today on survey forms (XLSForm, run on JavaRosa, the engine inside ODK Collect) and on Python functions.
 
@@ -59,7 +59,7 @@ If the target reads other files, name each one with `--dependency path/to/file` 
 
 | Verdict | Meaning |
 |---|---|
-| PASSED | Every case matched, and a trusted reviewer who had not seen the code approved the expectations |
+| PASSED | Every case matched and a trusted reviewer attested to approving expectations without seeing the code |
 | FAILED | At least one case did not match |
 | UNRESOLVED | No valid approval, or the engine could not run a case |
 
@@ -69,8 +69,8 @@ A case the engine cannot run is never counted as a pass. A pass speaks only for 
 
 | Trial | Result |
 |---|---|
-| Four releases of the 2022 WHO Verbal Autopsy form, checked against its own written guidance | Three releases never asked women who were pregnant when they died about a warning sign of ectopic pregnancy. The validator accepted all four |
-| On-screen instructions in three published survey forms, 104 questions | 8 questions refuse an answer their own instruction allows, two of them in the current WHO Verbal Autopsy form |
+| Four releases of the 2022 WHO Verbal Autopsy form, checked against its own written guidance | For a fixed 30-year-old female profile without injury, the first three releases never displayed the pain question on routes reporting pregnancy without labour; the November release did. All four compiled |
+| On-screen instructions in three published survey forms, 104 question-version pairs | 8 question-version pairs refuse an answer their own instruction allows, two of them in the current WHO Verbal Autopsy form |
 | One random edit in each of 511 logic cells of the 2016 WHO form | The standard validator accepted all 511 |
 | 44 random edits to cells that already had expectations | Foresaid flagged 42 |
 | AI-written tests for four forms with 32 planted faults, tried by two models | 36 of 64 caught from the form alone, 64 of 64 once a clear brief was supplied |

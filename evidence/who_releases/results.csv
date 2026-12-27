@@ -1,5 +1,5 @@
-release,commit,sha256,validator,skip_rules_changed_since_last,routes_pregnant_at_death,of_these_asked_about_pain,M1,routes_reporting_pain,of_these_asked_about_fainting,M2
-April 2022,10e728a,6cb916ebc228a9b665e6c1ab9b76014c703448697377c5e83673609c002892e8,accepts,first release,2,0,FAIL,1800,1800,pass
-August 2023,aeba54d,be1100125cc4cb0665b97fbddd625315a072537e609d8b54a4a929f42f359293,accepts,,2,0,FAIL,1800,1800,pass
-September 2026,00fa5ad,3aa99ca0014f0ab514669e6d857c0527a223af0356086fa4168f80072f1cd923,accepts,Id10304_a,2,0,FAIL,1800,0,FAIL
+release,commit,sha256,validator,skip_rules_changed_since_last,routes_pregnant_not_in_labour,of_these_asked_about_pain,M1,routes_reporting_pain,of_these_asked_about_fainting,M2
+April 2022,10e728a,6cb916ebc228a9b665e6c1ab9b76014c703448697377c5e83673609c002892e8,accepts,first release,2,0,FAIL,180,180,pass
+August 2023,aeba54d,be1100125cc4cb0665b97fbddd625315a072537e609d8b54a4a929f42f359293,accepts,,2,0,FAIL,180,180,pass
+September 2026,00fa5ad,3aa99ca0014f0ab514669e6d857c0527a223af0356086fa4168f80072f1cd923,accepts,Id10304_a,2,0,FAIL,180,0,FAIL
 November 2026,3eb71a0,9ec1f11c8f6050647f67228155703194457b365c546679570db0d767aa8ea301,accepts,Id10304 Id10304_a,8,8,pass,62,62,pass
