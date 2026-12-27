@@ -1,9 +1,9 @@
-title: ODK_whova_form
+title: WHO Verbal Autopsy 2016 (ODK copy), selected questions
 kind: xlsform
 requirements:
 - id: W01
   text: The interview stops when consent is refused.
-  source: 'Published group label: skip to end if not consented'
+  source: 'Group label: "skip to end if not consented"'
   cases:
   - given:
       Id10013: 'yes'
@@ -15,7 +15,7 @@ requirements:
     expect: hidden
 - id: W02
   text: Neonatal age is 0 to 27 days.
-  source: Neonatal age is 0 to 27 days only!
+  source: 'Error message: "Neonatal age is 0 to 27 days only!"'
   cases:
   - given:
       Id10013: 'yes'
@@ -58,9 +58,8 @@ requirements:
     answer: 28
     expect: refused
 - id: W03
-  text: Adult age starts at 12 years. The unclear endpoint of 120 is left out.
-  source: 'Adult age is above 11 years; an age above 120 years is unlikely. Upper endpoint 120 is ambiguous: omit
-    it as a reference label.'
+  text: Adult age starts at 12 years.
+  source: 'Error message: adult age is above 11 years, and an age above 120 is unlikely'
   cases:
   - given:
       Id10013: 'yes'
@@ -104,8 +103,7 @@ requirements:
     expect: refused
 - id: W04
   text: A child's age in months runs up to 59.
-  source: 'If response was greater than 59 months, ask respondent to report time in years. Lower endpoint not explicitly
-    stated: use positive months as an interpretation.'
+  source: 'Error message: above 59 months, report the time in years'
   cases:
   - given:
       Id10013: 'yes'

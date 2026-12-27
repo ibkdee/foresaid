@@ -8,6 +8,7 @@ Reads every hint in the three published forms, never the logic. Three patterns a
 Each question is tested on a copy of the form with all skip logic removed, so that every question can be reached.
 Questions whose limits depend on another answer are left out.
 """
+
 import csv
 import re
 import tempfile
@@ -43,13 +44,19 @@ def expectations(path):
                 answers[0] = "accepted"
         elif kind.startswith("select_multiple"):
             for n in re.findall(r"Select top (\d+)", text):
-                answers[tuple(lists[kind.split()[1]][:int(n)])] = "accepted"
+                answers[tuple(lists[kind.split()[1]][: int(n)])] = "accepted"
         if "${" in str(r[head.index("constraint")] or ""):
             continue
         if answers:
-            yield dict(id=str(name), text=str(r[label]).strip(), source=f"On-screen instruction: {text.strip()}",
-                       cases=[dict(question=str(name), answer=list(a) if isinstance(a, tuple) else a, expect=e)
-                              for a, e in answers.items()])
+            yield dict(
+                id=str(name),
+                text=str(r[label]).strip(),
+                source=f"On-screen instruction: {text.strip()}",
+                cases=[
+                    dict(question=str(name), answer=list(a) if isinstance(a, tuple) else a, expect=e)
+                    for a, e in answers.items()
+                ],
+            )
 
 
 def opened(path, out):
@@ -68,16 +75,33 @@ def main(names=NAMES, folder=FORMS, results="results.csv"):
     for form in names:
         path = folder / f"{form}.xlsx"
         reqs = list(expectations(path))
-        (HERE / f"{form}.yaml").write_text(yaml.safe_dump(dict(title=f"{form}: what the instructions say", kind="xlsform",
-                                           requirements=reqs), sort_keys=False, allow_unicode=True, width=110))
+        (HERE / f"{form}.yaml").write_text(
+            yaml.safe_dump(
+                dict(title=f"{form}: what the instructions say", kind="xlsform", requirements=reqs),
+                sort_keys=False,
+                allow_unicode=True,
+                width=110,
+            )
+        )
         with tempfile.TemporaryDirectory() as temp:
             rows, _ = xlsform.run(opened(path, Path(temp) / "open.xlsx"), reqs)
         about = {r["id"]: r for r in reqs}
         for r in rows:
             q = about[r["requirement"]]
-            out.append(dict(form=form, question=r["question"], label=q["text"], instruction=q["source"][23:].strip(),
-                            answer=r["answer"] if not isinstance(r["answer"], list) else f"{len(r['answer'])} choices",
-                            instruction_says=r["expected"], form_does=r["observed"], outcome=r["outcome"]))
+            out.append(
+                dict(
+                    form=form,
+                    question=r["question"],
+                    label=q["text"],
+                    instruction=q["source"][23:].strip(),
+                    answer=(
+                        r["answer"] if not isinstance(r["answer"], list) else f"{len(r['answer'])} choices"
+                    ),
+                    instruction_says=r["expected"],
+                    form_does=r["observed"],
+                    outcome=r["outcome"],
+                )
+            )
     with (HERE / results).open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=out[0])
         w.writeheader()
@@ -86,8 +110,15 @@ def main(names=NAMES, folder=FORMS, results="results.csv"):
     bad = {(r["form"], r["question"]) for r in out if r["outcome"] == "fail"}
     un = {(r["form"], r["question"]) for r in out if r["outcome"] == "unsupported"}
     for form in names:
-        print(form, "| questions", sum(f == form for f, _ in q), "| contradicted", sum(f == form for f, _ in bad),
-              "| unsupported", sum(f == form for f, _ in un))
+        print(
+            form,
+            "| questions",
+            sum(f == form for f, _ in q),
+            "| contradicted",
+            sum(f == form for f, _ in bad),
+            "| unsupported",
+            sum(f == form for f, _ in un),
+        )
     for r in out:
         if r["outcome"] != "pass":
             print(r)

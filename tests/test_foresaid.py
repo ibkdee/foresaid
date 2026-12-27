@@ -14,7 +14,9 @@ SPEC = TRADE / "expectations.yaml"
 @pytest.fixture
 def signed(tmp_path):
     public = core.new_key(tmp_path / "r.pem")
-    return core.approve(SPEC, tmp_path / "r.pem", "reviewer", seen_code=False), {"reviewer": {"public_key": public}}
+    return core.approve(SPEC, tmp_path / "r.pem", "reviewer", seen_code=False), {
+        "reviewer": {"public_key": public}
+    }
 
 
 def test_both_forms_satisfy_the_standard_validator(tmp_path):
@@ -39,8 +41,9 @@ def test_correct_form_passes_only_with_approval(signed):
 def test_receipt_goes_stale_when_the_form_changes(signed, tmp_path):
     key = tmp_path / "runner.pem"
     runners = {"ci": {"public_key": core.new_key(key)}}
-    receipt = json.loads(json.dumps(core.run(SPEC, TRADE / "correct.xlsx", *signed,
-                                              receipt_key=key, runner="ci")))
+    receipt = json.loads(
+        json.dumps(core.run(SPEC, TRADE / "correct.xlsx", *signed, receipt_key=key, runner="ci"))
+    )
     trust = dict(reviewers=signed[1], runners=runners)
     assert core.receipt_status(receipt, SPEC, TRADE / "correct.xlsx", **trust) == "CURRENT"
     assert core.receipt_status(receipt, SPEC, TRADE / "faulty.xlsx", **trust).startswith("STALE")
@@ -54,16 +57,25 @@ def test_approval_is_refused_when_it_should_be(signed, tmp_path):
     assert core.approval_status(SPEC, approval, trust) == "approved"
     assert core.approval_status(edited, approval, trust) == "expectations changed after approval"
     assert core.approval_status(SPEC, approval, {}) == "reviewer not trusted by this project"
-    assert core.approval_status(SPEC, approval, {"reviewer": {"public_key": other}}) == "signature does not match"
-    assert "revoked" in core.approval_status(SPEC, approval, {"reviewer": {**trust["reviewer"], "revoked": True}})
-    assert core.approval_status(SPEC, {**approval, "approved_at": "2020"}, trust) == "signature does not match"
+    assert (
+        core.approval_status(SPEC, approval, {"reviewer": {"public_key": other}})
+        == "signature does not match"
+    )
+    assert "revoked" in core.approval_status(
+        SPEC, approval, {"reviewer": {**trust["reviewer"], "revoked": True}}
+    )
+    assert (
+        core.approval_status(SPEC, {**approval, "approved_at": "2020"}, trust) == "signature does not match"
+    )
 
 
 def test_unknown_question_is_unsupported_never_a_pass(tmp_path):
     spec = tmp_path / "s.yaml"
     spec.write_text(SPEC.read_text().replace("question: import_value", "question: missing"))
     receipt = core.run(spec, TRADE / "correct.xlsx")
-    assert receipt["counts"] == {"pass": 0, "fail": 0, "unsupported": 4} and receipt["verdict"] == "UNRESOLVED"
+    assert (
+        receipt["counts"] == {"pass": 0, "fail": 0, "unsupported": 4} and receipt["verdict"] == "UNRESOLVED"
+    )
 
 
 def test_same_receipt_works_for_a_python_function():
@@ -73,7 +85,9 @@ def test_same_receipt_works_for_a_python_function():
 
 def test_requirement_without_a_source_is_rejected(tmp_path):
     spec = tmp_path / "s.yaml"
-    spec.write_text(SPEC.read_text().replace("    source: Survey design note, trade module, paragraph 2\n", ""))
+    spec.write_text(
+        SPEC.read_text().replace("    source: Survey design note, trade module, paragraph 2\n", "")
+    )
     with pytest.raises(core.ExpectationError):
         core.load_expectations(spec)
 

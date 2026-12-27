@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use Foresaid, please cite it as below.
+title: "Foresaid: written, approved expectations for testing research software"
+authors:
+  - family-names: Adeyemi
+    given-names: Ibukunoluwa Diadem
+version: 0.1.1
+date-released: 2026-12-27
+license: Apache-2.0
+repository-code: https://github.com/ibkdee/foresaid

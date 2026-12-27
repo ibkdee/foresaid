@@ -3,6 +3,7 @@
 The expectations were fixed before these edits were generated. An edit counts as a change of meaning when the
 edited cell behaves differently from the published one for at least one answer in a dense grid.
 """
+
 import csv
 import itertools
 import re
@@ -61,7 +62,11 @@ def main():
         for row in cs.iter_rows(min_row=2, values_only=True):
             if row[li]:
                 lists.setdefault(str(row[li]).strip(), []).append(str(row[ch.index("name")]))
-        choices = {n: lists.get(t.split()[1]) for n, t in full.items() if t.startswith("select") and len(t.split()) > 1}
+        choices = {
+            n: lists.get(t.split()[1])
+            for n, t in full.items()
+            if t.startswith("select") and len(t.split()) > 1
+        }
         types = x._types(source)
         for req in yaml.safe_load(spec.read_text())["requirements"]:
             if req["id"] in ("P02", "P03"):
@@ -81,23 +86,50 @@ def main():
                         book.save(paths[label])
                     cell.value = old
                     valid = {k: x.compile_form(p, p.with_suffix(".xml"))[0] for k, p in paths.items()}
-                    row = dict(requirement=req["id"], question=question, column=column, edit=kind, old=old, new=new,
-                               validator="accepts" if valid["new"] else "rejects")
+                    row = dict(
+                        requirement=req["id"],
+                        question=question,
+                        column=column,
+                        edit=kind,
+                        old=old,
+                        new=new,
+                        validator="accepts" if valid["new"] else "rejects",
+                    )
                     if valid["new"]:
                         names = sorted(set(re.findall(r"\$\{([^}]+)\}", f"{old} {new}")))
-                        a, b = (behaviour(paths[k].with_suffix(".xml"), types, choices, question, column, context, names)
-                                for k in ("old", "new"))
+                        a, b = (
+                            behaviour(
+                                paths[k].with_suffix(".xml"), types, choices, question, column, context, names
+                            )
+                            for k in ("old", "new")
+                        )
                         row["meaning"] = "changed" if a != b else "same on the grid"
                         got, _ = x.run(paths["new"], [req])
                         seen = {g["outcome"] for g in got}
-                        row["expectations"] = "unsupported" if "unsupported" in seen else "flagged" if "fail" in seen else "missed"
+                        row["expectations"] = (
+                            "unsupported"
+                            if "unsupported" in seen
+                            else "flagged" if "fail" in seen else "missed"
+                        )
                     results.append(row)
-    fields = ["requirement", "question", "column", "edit", "old", "new", "validator", "meaning", "expectations"]
+    fields = [
+        "requirement",
+        "question",
+        "column",
+        "edit",
+        "old",
+        "new",
+        "validator",
+        "meaning",
+        "expectations",
+    ]
     with (HERE / "expectation_results.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(results)
-    for key, n in sorted(Counter((r["validator"], r.get("meaning"), r.get("expectations")) for r in results).items(), key=str):
+    for key, n in sorted(
+        Counter((r["validator"], r.get("meaning"), r.get("expectations")) for r in results).items(), key=str
+    ):
         print(n, *key, sep=" | ")
     for r in results:
         if r.get("expectations") != "flagged":

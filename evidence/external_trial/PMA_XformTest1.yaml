@@ -1,9 +1,9 @@
-title: PMA_XformTest1
+title: PMA test form 1, selected questions
 kind: xlsform
 requirements:
 - id: P02
   text: A count above zero, or the no-response code -77, is accepted.
-  source: 'PMA bind::xtest-linearAssert: SDP_3=-77; accepted answer'
+  source: 'PMA''s own test: SDP_3 accepts -77'
   cases:
   - given: {}
     question: SDP_3
@@ -23,7 +23,7 @@ requirements:
     expect: refused
 - id: P03
   text: The interviewer must confirm the check before continuing.
-  source: 'PMA bind::xtest-linearAssert: SDP_check=yes'
+  source: 'PMA''s own test: SDP_check accepts yes'
   cases:
   - given: {}
     question: SDP_check

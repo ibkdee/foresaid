@@ -1,9 +1,9 @@
-title: ODK_socio-economic-survey-v20240515
+title: ODK sample socio-economic survey, selected questions
 kind: xlsform
 requirements:
 - id: S01
   text: No more than three health facilities can be chosen.
-  source: 'Published constraint_message: Up to 3 options can be selected'
+  source: 'Error message: "Up to 3 options can be selected"'
   cases:
   - given:
       healthVisit: '1'
@@ -47,7 +47,7 @@ requirements:
     expect: refused
 - id: S02
   text: No more than three reasons for not visiting can be chosen.
-  source: 'Published constraint_message: Up to 3 options can be selected'
+  source: 'Error message: "Up to 3 options can be selected"'
   cases:
   - given:
       healthVisit: '2'
@@ -91,7 +91,7 @@ requirements:
     expect: refused
 - id: S03
   text: No more than three diseases can be chosen.
-  source: 'Published constraint_message: Up to 3 options can be selected'
+  source: 'Error message: "Up to 3 options can be selected"'
   cases:
   - given: {}
     question: diseases
@@ -130,7 +130,7 @@ requirements:
     expect: refused
 - id: S04
   text: Type of internet is asked only of households with internet.
-  source: Published question wording and choice labels; inferred route, not independent human adjudication
+  source: Question wording and answer choices
   cases:
   - given:
       internetHH: '1'
@@ -146,7 +146,7 @@ requirements:
     expect: hidden
 - id: S05
   text: Health facility is asked only of those who made a visit.
-  source: Published question wording and choice labels; inferred route, not independent human adjudication
+  source: Question wording and answer choices
   cases:
   - given:
       healthVisit: '1'
@@ -162,7 +162,7 @@ requirements:
     expect: hidden
 - id: S06
   text: Reason for no visit is asked only of those who made none.
-  source: Published question wording and choice labels; inferred route, not independent human adjudication
+  source: Question wording and answer choices
   cases:
   - given:
       healthVisit: '1'

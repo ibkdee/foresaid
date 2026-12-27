@@ -5,6 +5,7 @@ A case sets some answers and then checks one question. `expect` is one of:
   accepted / refused     is `answer` allowed by the question's constraint?
 Direct checks on the form's logic, not a simulated interview.
 """
+
 import subprocess
 import sys
 import tempfile
@@ -22,14 +23,18 @@ def _java():
     if not jpype.isJVMStarted():
         jpype.startJVM(classpath=[str(JAR)])
         jpype.JClass("org.javarosa.core.services.PropertyManager").setPropertyManager(
-            jpype.JClass("org.opendatakit.validate.StubPropertyManager")())
+            jpype.JClass("org.opendatakit.validate.StubPropertyManager")()
+        )
     return jpype.JClass
 
 
 def compile_form(xlsx, out):
     """Compile and run the standard ODK validator. Returns (valid, log)."""
-    done = subprocess.run([sys.executable, "-m", "pyxform.xls2xform", str(xlsx), str(out), "--odk_validate"],
-                          capture_output=True, text=True)
+    done = subprocess.run(
+        [sys.executable, "-m", "pyxform.xls2xform", str(xlsx), str(out), "--odk_validate"],
+        capture_output=True,
+        text=True,
+    )
     return done.returncode == 0, done.stdout + done.stderr
 
 
@@ -73,6 +78,7 @@ def _open(xml):
         nodes.setdefault(str(node.getName()), []).append(node)
         for i in range(node.getNumChildren()):
             walk(node.getChildAt(i))
+
     walk(form.getMainInstance().getRoot())
 
     def find(name):
@@ -80,6 +86,7 @@ def _open(xml):
         if len(hits) != 1:
             raise LookupError(f"question '{name}' found {len(hits)} times")
         return hits[0]
+
     return form, find
 
 
@@ -106,8 +113,13 @@ def run(target, requirements):
         types = _types(target) if valid else {}
         for r in requirements:
             for i, case in enumerate(r["cases"], 1):
-                row = {"requirement": r["id"], "case": i, "given": case.get("given", {}),
-                       "question": case["question"], "expected": case["expect"]}
+                row = {
+                    "requirement": r["id"],
+                    "case": i,
+                    "given": case.get("given", {}),
+                    "question": case["question"],
+                    "expected": case["expect"],
+                }
                 if "answer" in case:
                     row["answer"] = case["answer"]
                 try:

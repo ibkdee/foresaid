@@ -12,6 +12,9 @@ license = "Apache-2.0"
 authors = [{name = "Ibukunoluwa Diadem Adeyemi"}]
 dependencies = ["pyxform>=4", "JPype1>=1.5", "openpyxl>=3.1", "cryptography>=42", "PyYAML>=6"]
 
+[project.urls]
+Homepage = "https://github.com/ibkdee/foresaid"
+
 [project.optional-dependencies]
 test = ["pytest>=8"]
 

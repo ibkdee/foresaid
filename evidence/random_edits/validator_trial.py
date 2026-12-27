@@ -1,4 +1,5 @@
 """Give every logic cell of the 2016 WHO Verbal Autopsy form one random edit and ask the ODK validator."""
+
 import csv
 import random
 import tempfile
@@ -20,8 +21,14 @@ def main():
     sheet = book["survey"]
     head = [c.value for c in sheet[1]]
     col = {k: head.index(k) + 1 for k in ("type", "name", "relevant", "constraint")}
-    rows = [r for r in range(2, sheet.max_row + 1) if sheet.cell(r, col["name"]).value and sheet.cell(r, col["type"]).value]
-    asked = [r for r in rows if not str(sheet.cell(r, col["type"]).value).startswith(("begin", "end", "note"))]
+    rows = [
+        r
+        for r in range(2, sheet.max_row + 1)
+        if sheet.cell(r, col["name"]).value and sheet.cell(r, col["type"]).value
+    ]
+    asked = [
+        r for r in rows if not str(sheet.cell(r, col["type"]).value).startswith(("begin", "end", "note"))
+    ]
     order = [sheet.cell(r, col["name"]).value for r in asked]
     types = {sheet.cell(r, col["name"]).value: str(sheet.cell(r, col["type"]).value).strip() for r in asked}
     rng = random.Random(2026)
@@ -48,8 +55,18 @@ def main():
             jobs.append((r, kind, edit, old, new, pool.submit(compile_form, path, path.with_suffix(".xml"))))
         for r, kind, edit, old, new, job in jobs:
             valid, log = job.result()
-            results.append(dict(row=r, question=sheet.cell(r, col["name"]).value, column=kind, edit=edit, old=old, new=new,
-                                validator="accepts" if valid else "rejects", message="" if valid else log.strip()[-160:]))
+            results.append(
+                dict(
+                    row=r,
+                    question=sheet.cell(r, col["name"]).value,
+                    column=kind,
+                    edit=edit,
+                    old=old,
+                    new=new,
+                    validator="accepts" if valid else "rejects",
+                    message="" if valid else log.strip()[-160:],
+                )
+            )
     with (HERE / "validator_results.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=results[0])
         w.writeheader()

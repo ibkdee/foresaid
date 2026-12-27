@@ -1,4 +1,5 @@
 """Expectations, approvals and receipts. Nothing in this file knows about any one kind of software."""
+
 from __future__ import annotations
 
 import hashlib
@@ -69,7 +70,12 @@ def approve(expectations, key_path, reviewer: str, seen_code: bool) -> dict:
     """Sign the expectations. The reviewer declares whether they had seen the code; the tool records the answer."""
     load_expectations(expectations)
     key = ser.load_pem_private_key(Path(key_path).read_bytes(), password=None)
-    body = {"reviewer": reviewer, "expectations_sha256": sha256(expectations), "seen_code": bool(seen_code), "approved_at": now()}
+    body = {
+        "reviewer": reviewer,
+        "expectations_sha256": sha256(expectations),
+        "seen_code": bool(seen_code),
+        "approved_at": now(),
+    }
     return {**body, "signature": key.sign(canonical(body)).hex()}
 
 
@@ -85,7 +91,8 @@ def approval_status(expectations, approval: dict | None, reviewers: dict | None)
     body = {k: v for k, v in approval.items() if k != "signature"}
     try:
         Ed25519PublicKey.from_public_bytes(bytes.fromhex(entry["public_key"])).verify(
-            bytes.fromhex(approval["signature"]), canonical(body))
+            bytes.fromhex(approval["signature"]), canonical(body)
+        )
     except (InvalidSignature, ValueError, TypeError, KeyError):
         return "signature does not match"
     if approval["expectations_sha256"] != sha256(expectations):
@@ -104,13 +111,21 @@ def _inputs(target, dependencies=()):
         path = Path(f).resolve()
         name = path.relative_to(root).as_posix()
         manifest[name] = sha256(path)
-    return {"target": Path(file_part).name, "selector": selector if sep else None,
-            "target_sha256": sha256(file_part), "dependencies": manifest}
+    return {
+        "target": Path(file_part).name,
+        "selector": selector if sep else None,
+        "target_sha256": sha256(file_part),
+        "dependencies": manifest,
+    }
 
 
 def _runtime():
-    return {"python": platform.python_version(), "foresaid": __version__, "odk_validator_sha256": sha256(xlsform.JAR),
-            **{p: version(p) for p in ("pyxform", "JPype1", "openpyxl", "cryptography", "PyYAML")}}
+    return {
+        "python": platform.python_version(),
+        "foresaid": __version__,
+        "odk_validator_sha256": sha256(xlsform.JAR),
+        **{p: version(p) for p in ("pyxform", "JPype1", "openpyxl", "cryptography", "PyYAML")},
+    }
 
 
 def _signed(body, key_path):
@@ -125,14 +140,16 @@ def _verify_signature(receipt, runners):
     try:
         body = {k: v for k, v in receipt.items() if k != "signature"}
         Ed25519PublicKey.from_public_bytes(bytes.fromhex(entry["public_key"])).verify(
-            bytes.fromhex(receipt["signature"]), canonical(body))
+            bytes.fromhex(receipt["signature"]), canonical(body)
+        )
         return True
     except (InvalidSignature, ValueError, TypeError, KeyError):
         return False
 
 
-def run(expectations, target, approval=None, reviewers=None, *,
-        dependencies=(), receipt_key=None, runner=None):
+def run(
+    expectations, target, approval=None, reviewers=None, *, dependencies=(), receipt_key=None, runner=None
+):
     """Run cases; optionally sign a receipt with a separately trusted runner key."""
     if bool(receipt_key) != bool(runner):
         raise ValueError("receipt_key and runner must be supplied together")
@@ -152,12 +169,21 @@ def run(expectations, target, approval=None, reviewers=None, *,
     else:
         verdict = "PASSED"
     receipt = {
-        "schema": 2, "foresaid": __version__, "verdict": verdict, "approval": status,
-        "approval_record": approval, "reviewer": (approval or {}).get("reviewer"),
-        "expectations_sha256": spec_hash, **inputs, "runtime": _runtime(),
-        "inputs_stable": stable, "engine": engine, "run_at": now(),
+        "schema": 2,
+        "foresaid": __version__,
+        "verdict": verdict,
+        "approval": status,
+        "approval_record": approval,
+        "reviewer": (approval or {}).get("reviewer"),
+        "expectations_sha256": spec_hash,
+        **inputs,
+        "runtime": _runtime(),
+        "inputs_stable": stable,
+        "engine": engine,
+        "run_at": now(),
         "counts": {k: results.count(k) for k in ("pass", "fail", "unsupported")},
-        "cases": observed, "runner": runner,
+        "cases": observed,
+        "runner": runner,
     }
     return _signed(receipt, receipt_key) if receipt_key else receipt
 

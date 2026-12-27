@@ -1,7 +1,10 @@
 """Mechanical one-step edits to a form's logic. No edit is chosen by a person."""
+
 import re
 
-TOKEN = re.compile(r"""(\$\{[^}]+\}|'[^']*'|"[^"]*"|<=|>=|!=|<|>|=|\band\b|\bor\b|(?<![\w.\-])\d+(?![\w.\-]))""")
+TOKEN = re.compile(
+    r"""(\$\{[^}]+\}|'[^']*'|"[^"]*"|<=|>=|!=|<|>|=|\band\b|\bor\b|(?<![\w.\-])\d+(?![\w.\-]))"""
+)
 RELATION = {"<=": "<", "<": "<=", ">=": ">", ">": ">=", "=": "!=", "!=": "="}
 
 
@@ -10,8 +13,10 @@ def edits(logic, question, order, types):
     parts = TOKEN.split(str(logic))
     out = []
     for i, t in enumerate(parts):
+
         def put(kind, new):
-            out.append((kind, "".join(parts[:i] + [new] + parts[i + 1:])))
+            out.append((kind, "".join(parts[:i] + [new] + parts[i + 1 :])))
+
         if t in RELATION:
             put("comparison", RELATION[t])
         elif t in ("and", "or"):
@@ -25,7 +30,11 @@ def edits(logic, question, order, types):
             name = t[2:-1]
             if name in order:
                 at = order.index(name)
-                near = [q for q in order[max(0, at - 5):at + 6] if q not in (name, question) and types[q] == types[name]]
+                near = [
+                    q
+                    for q in order[max(0, at - 5) : at + 6]
+                    if q not in (name, question) and types[q] == types[name]
+                ]
                 if near:
                     put("wrong question", "${" + min(near, key=lambda q: abs(order.index(q) - at)) + "}")
     return out

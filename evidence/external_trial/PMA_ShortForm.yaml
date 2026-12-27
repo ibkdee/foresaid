@@ -1,9 +1,9 @@
-title: PMA_ShortForm
+title: PMA short form, selected question
 kind: xlsform
 requirements:
 - id: P01
   text: Birth history is asked of women only.
-  source: 'PMA bind::test1: sex=m, ever_birth relevant=false'
+  source: 'PMA''s own test: sex=m, ever_birth is not asked'
   cases:
   - given:
       sex: m

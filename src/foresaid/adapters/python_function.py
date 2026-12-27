@@ -1,4 +1,5 @@
 """Run expectations against a Python function, given as path/to/file.py::function."""
+
 import importlib.util
 import math
 import platform
@@ -16,10 +17,19 @@ def run(target, requirements):
         if not callable(function):
             raise TypeError("target is not callable")
     except Exception as error:
-        return [{"requirement": r["id"], "case": i, "given": c.get("given", {}),
-                 "expected": c["expect"], "observed": None, "outcome": "unsupported",
-                 "reason": type(error).__name__}
-                for r in requirements for i, c in enumerate(r["cases"], 1)], f"Python {platform.python_version()}"
+        return [
+            {
+                "requirement": r["id"],
+                "case": i,
+                "given": c.get("given", {}),
+                "expected": c["expect"],
+                "observed": None,
+                "outcome": "unsupported",
+                "reason": type(error).__name__,
+            }
+            for r in requirements
+            for i, c in enumerate(r["cases"], 1)
+        ], f"Python {platform.python_version()}"
     rows = []
     for r in requirements:
         for i, case in enumerate(r["cases"], 1):
@@ -35,6 +45,14 @@ def run(target, requirements):
                     ok = False
             else:
                 ok = expected == seen
-            rows.append({"requirement": r["id"], "case": i, "given": given, "expected": expected,
-                         "observed": seen, "outcome": "pass" if ok else "fail"})
+            rows.append(
+                {
+                    "requirement": r["id"],
+                    "case": i,
+                    "given": given,
+                    "expected": expected,
+                    "observed": seen,
+                    "outcome": "pass" if ok else "fail",
+                }
+            )
     return rows, f"Python {platform.python_version()}"
