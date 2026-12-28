@@ -2,7 +2,7 @@ title: WHO Verbal Autopsy 2022, sharp abdominal pain in early pregnancy
 kind: xlsform
 requirements:
   - id: M1
-    text: For the specified profile, a woman recorded as pregnant and not yet in labour when she died is asked about sharp abdominal pain in early pregnancy.
+    text: A woman aged 30 with no injury, recorded as pregnant and not yet in labour when she died, is asked about sharp abdominal pain in early pregnancy.
     source: WHO guidance text for question Id10304
     cases:
       - given: &woman {Id10013: "yes", Id10019: female, Id10020: "no", Id10022: "no", age_group: adult, age_adult: 30, Id10077: "no", Id10296: "yes", Id10305: "yes"}

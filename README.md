@@ -59,7 +59,7 @@ If the target reads other files, name each one with `--dependency path/to/file` 
 
 | Verdict | Meaning |
 |---|---|
-| PASSED | Every case matched and a trusted reviewer attested to approving expectations without seeing the code |
+| PASSED | Every case matched, and a trusted reviewer approved the expectations and declared that they had not seen the code |
 | FAILED | At least one case did not match |
 | UNRESOLVED | No valid approval, or the engine could not run a case |
 
@@ -69,14 +69,14 @@ A case the engine cannot run is never counted as a pass. A pass speaks only for 
 
 | Trial | Result |
 |---|---|
-| Four releases of the 2022 WHO Verbal Autopsy form, checked against its own written guidance | For a fixed 30-year-old female profile without injury, the first three releases never displayed the pain question on routes reporting pregnancy without labour; the November release did. All four compiled |
-| On-screen instructions in three published survey forms, 104 question-version pairs | 8 question-version pairs refuse an answer their own instruction allows, two of them in the current WHO Verbal Autopsy form |
+| Four releases of the 2022 WHO Verbal Autopsy form, checked against its own written guidance | For a woman aged 30 with no injury, recorded as pregnant and not yet in labour, the first three releases never asked about abdominal pain. The November 2026 release always did. The validator accepted all four |
+| On-screen instructions for 104 questions in three published survey forms | Eight questions refuse an answer that their own instruction allows, two of them in version 2.0 of the 2022 WHO form |
 | One random edit in each of 511 logic cells of the 2016 WHO form | The standard validator accepted all 511 |
 | 44 random edits to cells that already had expectations | Foresaid flagged 42 |
 | AI-written tests for four forms with 32 planted faults, tried by two models | 36 of 64 caught from the form alone, 64 of 64 once a clear brief was supplied |
 | The same tests run through Foresaid and through ordinary assertions, on eight public QuixBugs programs | The two agreed in all 356 comparisons |
 
-Methods, limits and the commands to repeat each trial are in [evidence](evidence/README.md).
+Methods, limits and the commands to repeat each trial are in [evidence](evidence/README.md). The figures quoted in the project narrative are checked against these trials by [Foresaid itself](evidence/claims/expectations.yaml).
 
 ## Limits
 

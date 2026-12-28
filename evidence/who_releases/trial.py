@@ -4,7 +4,7 @@ The guidance for Id10304 says why sharp abdominal pain in the first three months
 Two expectations follow from it:
   M1  a woman recorded as pregnant and not yet in labour when she died is asked about that pain
   M2  a woman who had that pain is asked whether she fainted
-Walk the reachable choices of the selected maternal questions for a fixed 30-year-old female profile without injury. This is not a whole-interview simulation.
+The script follows every route through the maternal questions for a woman aged 30 with no injury. It does not simulate a whole interview.
 """
 
 import csv
@@ -60,7 +60,7 @@ def logic(path):
 
 
 def walk(xml, types, order, options):
-    """Enumerate the release-specific offered choices in form order."""
+    """Try every answer the release offers, in form order."""
     form, find = xlsform._open(xml)
     nodes = {q: find(q) for q in [*WOMAN, *order]}
 
@@ -110,7 +110,7 @@ def main():
                     lists.setdefault(row[hc.index("list_name")], []).append(row[hc.index("name")])
             ss = book["survey"].values; hs = list(next(ss))
             options = {row[hs.index("name")]: lists[str(row[hs.index("type")]).split()[1]] for row in ss if row[hs.index("name")] in order}
-            # Outcome is visibility of final node, not its choice, so count once.
+            # Only whether the last question is reached matters, so one answer is enough.
             options[FAINTED] = options[FAINTED][:1]
             book.close()
             n = walk(xml, xlsform._types(path), order, options)

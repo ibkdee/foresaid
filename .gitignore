@@ -3,3 +3,6 @@ __pycache__/
 *.pem
 .pytest_cache/
 build/
+evidence/ai_pilot/_tmp.xml
+evidence/external_transfer/cdc/forms/
+evidence/external_transfer/quix/upstream/

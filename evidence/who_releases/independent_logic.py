@@ -1,5 +1,5 @@
-"""Independent restricted boolean evaluator for the maternal relevance expressions.
-Does not import Foresaid, pyxform or JavaRosa. Fixed context as in the published trial.
+"""Evaluate the skip rules of the maternal questions without Foresaid, pyxform or JavaRosa.
+Run trial.py first. The profile is the same: a woman aged 30 with no injury.
 """
 import ast,re,csv
 from pathlib import Path

@@ -1,0 +1,74 @@
+title: Figures quoted in the project narrative
+kind: python
+requirements:
+  - id: C1
+    text: The standard validator accepted all four releases of the WHO form. None, one and two skip rules changed from each release to the next.
+    source: Project narrative, question 1, Figure 1
+    cases:
+      - {given: {name: who releases accepted by the validator}, expect: 4}
+      - {given: {name: "skip rules changed, August 2023"}, expect: 0}
+      - {given: {name: "skip rules changed, September 2026"}, expect: 1}
+      - {given: {name: "skip rules changed, November 2026"}, expect: 2}
+  - id: C2
+    text: A woman recorded as pregnant and not yet in labour was never asked about the pain in the three releases before the correction, and always in the corrected one.
+    source: Project narrative, question 1
+    cases:
+      - {given: {name: "pain question reached, April 2022"}, expect: 0}
+      - {given: {name: "pain question reached, August 2023"}, expect: 0}
+      - {given: {name: "pain question reached, September 2026"}, expect: 0}
+      - {given: {name: pain rule in November 2026}, expect: pass}
+  - id: C3
+    text: The September 2026 release contained a question that could never be asked. The two earlier releases and the November correction ask it.
+    source: Project narrative, question 1, Figure 1
+    cases:
+      - {given: {name: fainting rule in April 2022}, expect: pass}
+      - {given: {name: fainting rule in August 2023}, expect: pass}
+      - {given: {name: "fainting question reached, September 2026"}, expect: 0}
+      - {given: {name: fainting rule in November 2026}, expect: pass}
+  - id: C4
+    text: Of 104 questions tested in three published forms, eight refuse an answer that their own instruction allows.
+    source: Project narrative, question 2
+    cases:
+      - {given: {name: questions with instructions tested}, expect: 104}
+      - {given: {name: questions refusing their own instruction}, expect: 8}
+      - {given: {name: "WHO 2022, 60 months of difficult breathing"}, expect: refused}
+      - {given: {name: "WHO 2022, 0 days of abdominal pain"}, expect: refused}
+      - {given: {name: "ODK survey, 4 reasons for not seeking care"}, expect: refused}
+  - id: C5
+    text: The validator accepted all 511 forms, each carrying one random change to its logic.
+    source: Project narrative, question 2
+    cases:
+      - {given: {name: random changes made}, expect: 511}
+      - {given: {name: random changes accepted by the validator}, expect: 511}
+  - id: C6
+    text: Foresaid flagged 42 of 44 changes that altered behaviour in logic with written expectations.
+    source: Project narrative, question 3
+    cases:
+      - {given: {name: behaviour-changing edits}, expect: 44}
+      - {given: {name: behaviour-changing edits flagged}, expect: 42}
+  - id: C7
+    text: Two AI models tried 32 planted faults, 64 attempts in each condition. They caught 36 from the faulty form alone, and all 64 whenever they had a clear brief.
+    source: Project narrative, question 3, Table 1
+    cases:
+      - {given: {name: planted faults}, expect: 32}
+      - {given: {name: caught from the faulty form}, expect: 36}
+      - {given: {name: caught with form and brief}, expect: 64}
+      - {given: {name: caught from the brief}, expect: 64}
+  - id: C8
+    text: Of 326 tests written from the faulty form, 43 fail on the correct form. A further 35 could not be used. None of the 325 and 332 tests written with a brief fail on it.
+    source: Project narrative, question 3, Table 1
+    cases:
+      - {given: {name: tests from the faulty form}, expect: 326}
+      - {given: {name: tests with form and brief}, expect: 325}
+      - {given: {name: tests from the brief}, expect: 332}
+      - {given: {name: incorrect tests from the faulty form}, expect: 43}
+      - {given: {name: unusable tests from the faulty form}, expect: 35}
+      - {given: {name: incorrect tests with form and brief}, expect: 0}
+      - {given: {name: incorrect tests from the brief}, expect: 0}
+  - id: C9
+    text: On eight QuixBugs programs, Foresaid and ordinary tests agreed in all 356 comparisons, and the published tests alone found all eight bugs.
+    source: Project narrative, question 3
+    cases:
+      - {given: {name: QuixBugs comparisons}, expect: 356}
+      - {given: {name: QuixBugs disagreements}, expect: 0}
+      - {given: {name: QuixBugs bugs found by published tests}, expect: 8}

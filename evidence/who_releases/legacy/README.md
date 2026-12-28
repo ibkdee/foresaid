@@ -1,1 +1,3 @@
-Historical experiment, superseded by ../trial.py. The original enumeration incorrectly supplied four answers to the confirmation question Id10310 although only yes is offered. The original route totals are retained for audit, not inference. The corrected enumeration uses each release’s actual choice lists and counts the final question once for visibility. The binary conclusions are unchanged.
+# Earlier version of the trial
+
+The first version tried four answers to one confirmation question, Id10310, for which the form offers only "yes". The current version, [trial.py](../trial.py), uses the answers that each release offers and counts the final question once. The route counts are therefore different. The finding for each release is the same.

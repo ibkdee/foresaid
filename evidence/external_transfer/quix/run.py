@@ -10,7 +10,7 @@ UP = BASE / "upstream"
 
 
 def alarm(*_):
-    raise TimeoutError("0.25 second CPU/wall safeguard")
+    raise TimeoutError("0.25 second limit")
 
 
 signal.signal(signal.SIGALRM, alarm)
