@@ -1,2 +1,0 @@
-9081169940400e796c414388954ee51d42a702a9800ff20237aa7d1706df5d9a  new_evidence/quix/protocol.md
-ee73eeee4ab464741d3d2fa6d199931ac454d3bfa4b50170c7dc47268dcadb19  new_evidence/quix/ai_cases.json
